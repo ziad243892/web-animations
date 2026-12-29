@@ -2,7 +2,12 @@
   kicker="Inputs"
   lede="Full compositions — labels, validation, and submit that stay in sync."
 >
-  <form class="forms-preview" [formGroup]="form" (ngSubmit)="submit()">
+  <form
+    class="forms-preview"
+    [class.mk-interactive--invalid]="status() === 'invalid'"
+    [formGroup]="form"
+    (ngSubmit)="submit()"
+  >
     <mat-form-field appearance="outline">
       <mat-label>Name</mat-label>
       <input matInput formControlName="name" autocomplete="name" />
@@ -25,8 +30,23 @@
     </mat-form-field>
 
     <div class="forms-preview__actions">
-      <button mat-flat-button type="submit">Submit</button>
-      <button mat-button type="button" (click)="form.reset()">Clear</button>
+      <button
+        mat-flat-button
+        type="submit"
+        [class.mk-interactive--busy]="status() === 'submitting'"
+        [disabled]="status() === 'submitting'"
+      >
+        {{ status() === 'submitting' ? 'Sending…' : 'Submit' }}
+      </button>
+      <button mat-button type="button" (click)="reset()">Clear</button>
     </div>
+
+    <p class="forms-preview__status" role="status" aria-live="polite">
+      @if (status() === 'invalid') {
+        Check the highlighted fields, then submit again.
+      } @else if (status() === 'success') {
+        Saved. The form answered in under 350ms, then confirmed.
+      }
+    </p>
   </form>
 </app-studio-page>

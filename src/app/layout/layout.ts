@@ -22,6 +22,7 @@ import { filter, map, startWith } from 'rxjs';
 import { NAV_GROUPS, findNavItemByUrl } from '../core/constants/nav-items';
 import { ThemeService } from '../core/services/theme';
 import { ZoomService } from '../core/services/zoom';
+import { MotionCoverageService } from '../motion/services/motion-coverage';
 
 @Component({
   selector: 'app-layout',
@@ -48,6 +49,11 @@ export class Layout {
   private readonly breakpointObserver = inject(BreakpointObserver);
   readonly theme = inject(ThemeService);
   readonly zoom = inject(ZoomService);
+  readonly coverage = inject(MotionCoverageService);
+
+  constructor() {
+    this.coverage.start();
+  }
 
   readonly query = signal('');
 

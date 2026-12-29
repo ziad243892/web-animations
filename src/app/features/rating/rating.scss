@@ -8,5 +8,10 @@
     color: var(--mat-sys-primary);
     font-size: 1.5rem;
     line-height: 1;
+    border-radius: 12px;
+  }
+
+  &__star[aria-checked='true'] {
+    background-color: var(--mat-sys-primary-container);
   }
 }

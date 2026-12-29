@@ -165,6 +165,25 @@
   }
 }
 
+.app-shell-coverage {
+  display: inline-flex;
+  min-width: 3.5rem;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 10px;
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: 999px;
+  color: var(--mat-sys-on-surface-variant);
+  font-size: 0.75rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.app-shell-coverage--pass {
+  border-color: var(--mat-sys-primary);
+  color: var(--mat-sys-primary);
+}
+
 .app-shell-zoom {
   display: flex;
   align-items: center;

@@ -23,6 +23,14 @@ export const NAV_GROUPS: NavGroup[] = [
         'A studio for interaction design — pick an element and explore how it can move.',
         'html',
       ),
+      item(
+        '/coverage',
+        'Coverage',
+        'speed',
+        'Motion lab',
+        'Live micro-interaction coverage against the 95% high-traffic target.',
+        'html',
+      ),
     ],
   },
   {

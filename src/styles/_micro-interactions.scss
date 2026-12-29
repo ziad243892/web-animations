@@ -1,0 +1,124 @@
+$mk-pressable: 'button, a[href], summary, [role="button"], [role="link"], [role="tab"], [role="menuitem"], [role="option"], [role="radio"], [role="switch"], [role="checkbox"], .mk-interactive--press';
+$mk-field: 'input:not([type="hidden"]):not([type="file"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]), textarea, select, [contenteditable="true"]';
+
+:where(#{$mk-pressable}) {
+  transition:
+    transform var(--mk-duration-press) var(--mk-ease-standard),
+    background-color var(--mk-duration-hover) var(--mk-ease-standard),
+    color var(--mk-duration-hover) var(--mk-ease-standard),
+    border-color var(--mk-duration-hover) var(--mk-ease-standard),
+    box-shadow var(--mk-duration-focus) var(--mk-ease-standard),
+    opacity var(--mk-duration-state) var(--mk-ease-standard),
+    filter var(--mk-duration-hover) var(--mk-ease-standard);
+}
+
+:where(#{$mk-pressable}):hover:not(:disabled):not([aria-disabled='true']) {
+  filter: brightness(1.04);
+}
+
+:where(#{$mk-pressable}):active:not(:disabled):not([aria-disabled='true']),
+:where(#{$mk-pressable}).mk-interactive--pressed {
+  transform: scale(var(--mk-press-scale));
+}
+
+:where(#{$mk-pressable}):focus-visible {
+  outline: 2px solid var(--mat-sys-primary);
+  outline-offset: 2px;
+}
+
+:where(#{$mk-field}),
+:where(input[type='range'], input[type='color'], input[type='checkbox'], input[type='radio']) {
+  transition:
+    border-color var(--mk-duration-focus) var(--mk-ease-standard),
+    background-color var(--mk-duration-hover) var(--mk-ease-standard),
+    box-shadow var(--mk-duration-focus) var(--mk-ease-standard),
+    outline-color var(--mk-duration-focus) var(--mk-ease-standard);
+}
+
+:where(#{$mk-field}):hover:not(:disabled) {
+  border-color: var(--mat-sys-primary);
+}
+
+:where(#{$mk-field}):focus-visible,
+:where(input[type='range'], input[type='color']):focus-visible {
+  outline: 2px solid var(--mat-sys-primary);
+  outline-offset: 2px;
+  box-shadow: var(--mk-focus-ring);
+}
+
+:where(input[type='file']) {
+  transition: opacity var(--mk-duration-hover) var(--mk-ease-standard);
+}
+
+:where(label:has(input[type='file'])) {
+  transition:
+    transform var(--mk-duration-press) var(--mk-ease-standard),
+    filter var(--mk-duration-hover) var(--mk-ease-standard);
+}
+
+:where(label:has(input[type='file'])):hover {
+  filter: brightness(1.04);
+}
+
+:where(label:has(input[type='file']:active)),
+:where(label:has(input[type='file'])).mk-interactive--pressed {
+  transform: scale(var(--mk-press-scale));
+}
+
+:where(label:has(input[type='file']:focus-visible)) {
+  outline: 2px solid var(--mat-sys-primary);
+  outline-offset: 3px;
+  border-radius: 999px;
+}
+
+.mk-interactive--busy {
+  pointer-events: none;
+  opacity: 0.72;
+}
+
+.mk-interactive--success {
+  animation: mk-confirm var(--mk-duration-enter) var(--mk-ease-emphasized) both;
+}
+
+.mk-interactive--invalid {
+  animation: mk-shake var(--mk-duration-enter) var(--mk-ease-standard) both;
+}
+
+.mat-mdc-form-field,
+.mat-mdc-checkbox,
+.mat-mdc-slide-toggle,
+.mat-mdc-radio-button,
+.mat-mdc-chip,
+.mat-mdc-tab,
+.mat-mdc-list-item,
+.mat-mdc-unelevated-button,
+.mat-mdc-outlined-button,
+.mat-mdc-button,
+.mat-mdc-icon-button,
+.mat-mdc-fab,
+.mat-mdc-mini-fab,
+.mat-mdc-extended-fab {
+  transition:
+    transform var(--mk-duration-press) var(--mk-ease-standard),
+    background-color var(--mk-duration-hover) var(--mk-ease-standard),
+    box-shadow var(--mk-duration-focus) var(--mk-ease-standard);
+}
+
+.app-shell__skip:active,
+.app-shell__skip.mk-interactive--pressed {
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(#{$mk-pressable}):active:not(:disabled):not([aria-disabled='true']),
+  :where(#{$mk-pressable}).mk-interactive--pressed,
+  :where(label:has(input[type='file']:active)),
+  :where(label:has(input[type='file'])).mk-interactive--pressed {
+    transform: none;
+  }
+
+  .mk-interactive--success,
+  .mk-interactive--invalid {
+    animation: none;
+  }
+}

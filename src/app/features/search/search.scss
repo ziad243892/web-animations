@@ -1,6 +1,6 @@
 .search-preview {
   display: flex;
-  max-width: 360px;
+  max-width: 420px;
   flex-direction: column;
   gap: 8px;
 
@@ -9,11 +9,31 @@
     font-size: 0.875rem;
   }
 
+  &__row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
   &__field {
+    flex: 1 1 auto;
     padding: 12px 14px;
     border: 1px solid var(--mat-sys-outline);
     border-radius: 12px;
     background-color: var(--mat-sys-surface);
     color: var(--mat-sys-on-surface);
+  }
+
+  &__clear {
+    padding: 10px 14px;
+    border-radius: 999px;
+    background-color: var(--mat-sys-surface-container-high);
+    color: var(--mat-sys-on-surface);
+    font-weight: 500;
+  }
+
+  &__hint {
+    color: var(--mat-sys-on-surface-variant);
+    font-size: 0.875rem;
   }
 }

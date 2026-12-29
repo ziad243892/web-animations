@@ -204,6 +204,10 @@ export const routes: Routes = [
         loadComponent: () => import('./features/overview/overview').then((m) => m.Overview),
       },
       {
+        path: 'coverage',
+        loadComponent: () => import('./features/coverage/coverage').then((m) => m.Coverage),
+      },
+      {
         path: 'pagination',
         loadComponent: () => import('./features/pagination/pagination').then((m) => m.Pagination),
       },

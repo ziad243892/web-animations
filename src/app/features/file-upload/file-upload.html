@@ -1,6 +1,15 @@
 <app-studio-page>
-  <label class="file-upload-preview">
-    <span class="file-upload-preview__button">Choose file</span>
-    <input class="file-upload-preview__input" type="file" />
-  </label>
+  <div class="file-upload-preview" [class.mk-interactive--success]="received()">
+    <label class="file-upload-preview__picker">
+      <span class="file-upload-preview__button">Choose file</span>
+      <input class="file-upload-preview__input" type="file" (change)="onFile($event)" />
+    </label>
+    <p class="file-upload-preview__status" role="status" aria-live="polite">
+      @if (fileName()) {
+        Received {{ fileName() }}
+      } @else {
+        No file selected yet.
+      }
+    </p>
+  </div>
 </app-studio-page>

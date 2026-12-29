@@ -12,4 +12,8 @@
     font-size: 1.25rem;
     text-align: center;
   }
+
+  &__box:focus-visible {
+    border-color: var(--mat-sys-primary);
+  }
 }

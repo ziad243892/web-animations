@@ -81,6 +81,15 @@
         <span class="app-shell__spacer"></span>
 
         <div class="app-shell__tools" role="toolbar" aria-label="View tools">
+          <a
+            class="app-shell-coverage"
+            routerLink="/coverage"
+            [class.app-shell-coverage--pass]="coverage.current()?.meetsTarget"
+            [attr.aria-label]="'Micro-interaction coverage ' + (coverage.current()?.percent ?? 0) + ' percent'"
+          >
+            {{ coverage.current()?.percent ?? '—' }}%
+          </a>
+
           <div class="app-shell-zoom">
             <button
               mat-icon-button

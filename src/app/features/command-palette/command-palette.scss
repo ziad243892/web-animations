@@ -20,7 +20,8 @@
     color: var(--mat-sys-on-surface);
   }
 
-  &__list a:hover {
+  &__list a:hover,
+  &__list a:focus-visible {
     background-color: var(--mat-sys-surface-container);
   }
 }

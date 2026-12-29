@@ -1,6 +1,13 @@
 .file-upload-preview {
-  position: relative;
-  display: inline-flex;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-start;
+
+  &__picker {
+    position: relative;
+    display: inline-flex;
+  }
 
   &__input {
     position: absolute;
@@ -15,5 +22,10 @@
     background-color: var(--mat-sys-primary);
     color: var(--mat-sys-on-primary);
     font-weight: 500;
+  }
+
+  &__status {
+    color: var(--mat-sys-on-surface-variant);
+    font-size: 0.875rem;
   }
 }

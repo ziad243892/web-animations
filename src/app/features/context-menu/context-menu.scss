@@ -21,7 +21,8 @@
     cursor: pointer;
   }
 
-  li:hover {
+  li:hover,
+  li:focus-visible {
     background-color: var(--mat-sys-surface-container-high);
   }
 }

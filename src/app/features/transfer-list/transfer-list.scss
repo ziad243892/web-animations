@@ -18,7 +18,8 @@
     text-align: start;
   }
 
-  button:hover {
+  button:hover,
+  button:focus-visible {
     background-color: var(--mat-sys-surface-container);
   }
 }
