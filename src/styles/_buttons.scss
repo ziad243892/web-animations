@@ -1,0 +1,234 @@
+@use '@angular/material' as mat;
+
+:root {
+  --ds-button-radius: 4px;
+  --ds-button-gap: 4px;
+  --ds-button-disabled-bg: #e5e7eb;
+  --ds-button-disabled-fg: #9da4ae;
+  --ds-button-on-filled: #ffffff;
+  --ds-button-on-light: #161616;
+
+  --ds-button-primary: #12a89e;
+  --ds-button-primary-outline-bg: #f2fcfb;
+  --ds-button-navy: #0a152f;
+  --ds-button-navy-outline-bg: #f8fafc;
+  --ds-button-red-brown: #562c2d;
+  --ds-button-red-brown-outline-bg: #f8f1f1;
+  --ds-button-steel-blue: #326f9e;
+  --ds-button-steel-blue-outline-bg: #f3f8fb;
+  --ds-button-muted-indigo: #545b91;
+  --ds-button-muted-indigo-outline-bg: #f4f5f9;
+
+  --ds-button-secondary: #99206d;
+  --ds-button-secondary-outline-bg: #fdf5f9;
+  --ds-button-maplewood: #d3bbae;
+  --ds-button-maplewood-fg: #644a3b;
+  --ds-button-maplewood-outline-bg: #faf7f5;
+  --ds-button-mint: #c2eadf;
+  --ds-button-mint-fg: #1f5c52;
+  --ds-button-mint-outline-bg: #f4fbf9;
+  --ds-button-olive: #85995a;
+  --ds-button-olive-outline-bg: #f7f8f3;
+  --ds-button-caramel: #996e44;
+  --ds-button-caramel-outline-bg: #faf6f3;
+
+  --ds-button-default: #0a152f;
+  --ds-button-danger: #d92d20;
+  --ds-button-accept: #079455;
+  --ds-button-danger-outline-bg: #fffbfa;
+  --ds-button-accept-outline-bg: #f6fef9;
+  --ds-button-default-outline-bg: #f8fafc;
+
+  --ds-button-height: 40px;
+  --ds-button-padding-x: 16px;
+  --ds-button-font-size: 16px;
+  --ds-button-line-height: 24px;
+  --ds-button-icon-size: 24px;
+}
+
+html[data-theme='dark'] {
+  --ds-button-disabled-bg: #3f4654;
+  --ds-button-disabled-fg: #9da4ae;
+  --ds-button-primary-outline-bg: color-mix(in srgb, var(--ds-button-primary) 16%, transparent);
+  --ds-button-secondary-outline-bg: color-mix(in srgb, var(--ds-button-secondary) 16%, transparent);
+  --ds-button-maplewood-outline-bg: color-mix(in srgb, var(--ds-button-maplewood) 16%, transparent);
+  --ds-button-default-outline-bg: color-mix(in srgb, var(--ds-button-default) 24%, transparent);
+  --ds-button-danger-outline-bg: color-mix(in srgb, var(--ds-button-danger) 16%, transparent);
+  --ds-button-accept-outline-bg: color-mix(in srgb, var(--ds-button-accept) 16%, transparent);
+  --ds-button-on-light: #f3f4f6;
+}
+
+@mixin apply-material-button-tokens() {
+  @include mat.button-overrides(
+    (
+      filled-container-height: 40px,
+      outlined-container-height: 40px,
+      text-container-height: 40px,
+      protected-container-height: 40px,
+      tonal-container-height: 40px,
+      filled-container-shape: 4px,
+      outlined-container-shape: 4px,
+      text-container-shape: 4px,
+      protected-container-shape: 4px,
+      tonal-container-shape: 4px,
+      filled-horizontal-padding: 16px,
+      outlined-horizontal-padding: 16px,
+      text-horizontal-padding: 16px,
+      protected-horizontal-padding: 16px,
+      tonal-horizontal-padding: 16px,
+      filled-icon-spacing: 4px,
+      outlined-icon-spacing: 4px,
+      text-icon-spacing: 4px,
+      filled-label-text-size: 16px,
+      outlined-label-text-size: 16px,
+      text-label-text-size: 16px,
+      filled-label-text-weight: 400,
+      outlined-label-text-weight: 400,
+      text-label-text-weight: 400,
+      outlined-outline-width: 1px,
+    )
+  );
+}
+
+.ds-button.mat-mdc-button-base {
+  min-width: 0;
+  height: var(--ds-button-height);
+  padding-inline: var(--ds-button-padding-x);
+  border-radius: var(--ds-button-radius);
+  font-size: var(--ds-button-font-size);
+  line-height: var(--ds-button-line-height);
+  letter-spacing: 0;
+
+  .mat-icon {
+    width: var(--ds-button-icon-size);
+    height: var(--ds-button-icon-size);
+    margin-inline: 0;
+    font-size: var(--ds-button-icon-size);
+  }
+
+  &:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+}
+
+.ds-button--md.mat-mdc-button-base {
+  --ds-button-height: 32px;
+  --ds-button-padding-x: 12px;
+  --ds-button-font-size: 14px;
+  --ds-button-line-height: 20px;
+  --ds-button-icon-size: 20px;
+}
+
+.ds-button--sm.mat-mdc-button-base {
+  --ds-button-height: 24px;
+  --ds-button-padding-x: 8px;
+  --ds-button-font-size: 12px;
+  --ds-button-line-height: 18px;
+  --ds-button-icon-size: 16px;
+}
+
+@mixin ds-button-tone($bg, $fg, $outline-bg, $outline-fg: $bg) {
+  &.mat-mdc-unelevated-button,
+  &.mat-mdc-raised-button {
+    --mat-button-filled-container-color: #{$bg};
+    --mat-button-filled-label-text-color: #{$fg};
+    --mat-button-filled-disabled-container-color: var(--ds-button-disabled-bg);
+    --mat-button-filled-disabled-label-text-color: var(--ds-button-disabled-fg);
+  }
+
+  &.mat-mdc-outlined-button {
+    --mat-button-outlined-label-text-color: #{$outline-fg};
+    --mat-button-outlined-outline-color: #{$bg};
+    --mat-button-outlined-disabled-label-text-color: var(--ds-button-disabled-fg);
+    --mat-button-outlined-disabled-outline-color: var(--ds-button-disabled-bg);
+    background-color: #{$outline-bg};
+  }
+
+  &.mat-mdc-button {
+    --mat-button-text-label-text-color: #{$outline-fg};
+    --mat-button-text-disabled-label-text-color: var(--ds-button-disabled-fg);
+  }
+}
+
+.ds-button--primary {
+  @include ds-button-tone(
+    var(--ds-button-primary),
+    var(--ds-button-on-filled),
+    var(--ds-button-primary-outline-bg),
+    var(--ds-button-primary)
+  );
+}
+
+.ds-button--navy {
+  @include ds-button-tone(var(--ds-button-navy), var(--ds-button-on-filled), var(--ds-button-navy-outline-bg), var(--ds-button-navy));
+}
+
+.ds-button--red-brown {
+  @include ds-button-tone(var(--ds-button-red-brown), var(--ds-button-on-filled), var(--ds-button-red-brown-outline-bg), var(--ds-button-red-brown));
+}
+
+.ds-button--steel-blue {
+  @include ds-button-tone(var(--ds-button-steel-blue), var(--ds-button-on-filled), var(--ds-button-steel-blue-outline-bg), var(--ds-button-steel-blue));
+}
+
+.ds-button--muted-indigo {
+  @include ds-button-tone(var(--ds-button-muted-indigo), var(--ds-button-on-filled), var(--ds-button-muted-indigo-outline-bg), var(--ds-button-muted-indigo));
+}
+
+.ds-button--secondary {
+  @include ds-button-tone(
+    var(--ds-button-secondary),
+    var(--ds-button-on-filled),
+    var(--ds-button-secondary-outline-bg),
+    var(--ds-button-secondary)
+  );
+}
+
+.ds-button--maplewood {
+  @include ds-button-tone(
+    var(--ds-button-maplewood),
+    var(--ds-button-on-light),
+    var(--ds-button-maplewood-outline-bg),
+    var(--ds-button-maplewood-fg)
+  );
+}
+
+.ds-button--mint {
+  @include ds-button-tone(var(--ds-button-mint), var(--ds-button-mint-fg), var(--ds-button-mint-outline-bg), var(--ds-button-mint-fg));
+}
+
+.ds-button--olive {
+  @include ds-button-tone(var(--ds-button-olive), var(--ds-button-on-filled), var(--ds-button-olive-outline-bg), var(--ds-button-olive));
+}
+
+.ds-button--caramel {
+  @include ds-button-tone(var(--ds-button-caramel), var(--ds-button-on-filled), var(--ds-button-caramel-outline-bg), var(--ds-button-caramel));
+}
+
+.ds-button--default {
+  @include ds-button-tone(
+    var(--ds-button-default),
+    var(--ds-button-on-filled),
+    var(--ds-button-default-outline-bg),
+    var(--ds-button-default)
+  );
+}
+
+.ds-button--danger {
+  @include ds-button-tone(
+    var(--ds-button-danger),
+    var(--ds-button-on-filled),
+    var(--ds-button-danger-outline-bg),
+    var(--ds-button-danger)
+  );
+}
+
+.ds-button--accept {
+  @include ds-button-tone(
+    var(--ds-button-accept),
+    var(--ds-button-on-filled),
+    var(--ds-button-accept-outline-bg),
+    var(--ds-button-accept)
+  );
+}

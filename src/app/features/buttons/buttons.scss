@@ -1,6 +1,31 @@
-.studio-empty {
-  margin: 0;
-  color: var(--mat-sys-on-surface-variant);
-  font-size: 0.95rem;
-  line-height: 1.5;
+.buttons-board {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  &__header {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 500;
+  }
+
+  &__copy {
+    margin: 0;
+    color: var(--mat-sys-on-surface-variant);
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  &__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+  }
 }

@@ -1,12 +1,14 @@
 @use 'styles/reset';
 @use 'styles/fonts';
 @use 'styles/design-tokens';
+@use 'styles/buttons';
 @use 'styles/motion';
 @use 'styles/micro-interactions';
 
 html {
   height: 100%;
   @include design-tokens.apply-material-theme();
+  @include buttons.apply-material-button-tokens();
   color-scheme: light dark;
 }
 
