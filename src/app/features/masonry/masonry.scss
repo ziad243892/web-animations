@@ -1,17 +1,6 @@
-.masonry-preview {
-  columns: 2;
-  gap: 12px;
-
-  &__card {
-    display: flex;
-    margin-block-end: 12px;
-    padding: 16px;
-    break-inside: avoid;
-    border-radius: 16px;
-    background-color: var(--mat-sys-surface-container-high);
-    color: var(--mat-sys-on-surface);
-  }
-
-  &__card--tall { min-height: 140px; }
-  &__card--mid { min-height: 96px; }
+.studio-empty {
+  margin: 0;
+  color: var(--mat-sys-on-surface-variant);
+  font-size: 0.95rem;
+  line-height: 1.5;
 }

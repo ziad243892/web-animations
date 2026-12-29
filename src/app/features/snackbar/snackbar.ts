@@ -1,19 +1,11 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { MatButtonModule } from '@angular/material/button';
-import { MatSnackBar } from '@angular/material/snack-bar';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { StudioPage } from '../../shared/studio-page/studio-page';
 
 @Component({
   selector: 'app-snackbar',
-  imports: [StudioPage, MatButtonModule],
+  imports: [StudioPage],
   templateUrl: './snackbar.html',
   styleUrl: './snackbar.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class Snackbar {
-  private readonly snackBar = inject(MatSnackBar);
-
-  open(): void {
-    this.snackBar.open('Motion saved', 'Undo', { duration: 3200 });
-  }
-}
+export class Snackbar {}

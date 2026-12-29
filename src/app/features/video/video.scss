@@ -1,18 +1,6 @@
-.video-preview {
-  display: flex;
-  max-width: 520px;
-  flex-direction: column;
-  gap: 8px;
-
-  &__player {
-    width: 100%;
-    min-height: 200px;
-    border-radius: 16px;
-    background-color: var(--mat-sys-surface-container);
-  }
-
-  &__note {
-    color: var(--mat-sys-on-surface-variant);
-    font-size: 0.875rem;
-  }
+.studio-empty {
+  margin: 0;
+  color: var(--mat-sys-on-surface-variant);
+  font-size: 0.95rem;
+  line-height: 1.5;
 }

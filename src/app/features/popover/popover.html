@@ -1,12 +1,3 @@
 <app-studio-page>
-  <div class="popover-preview">
-    <button class="popover-preview__trigger" type="button" [attr.aria-expanded]="open()" (click)="open.update((value) => !value)">
-      Details
-    </button>
-    @if (open()) {
-      <div class="popover-preview__panel" role="dialog">
-        <p>A popover can hold a short explanation without taking the whole stage.</p>
-      </div>
-    }
-  </div>
+  <p class="studio-empty">This playground is empty. Ready to rebuild.</p>
 </app-studio-page>

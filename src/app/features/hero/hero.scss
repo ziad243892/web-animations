@@ -1,35 +1,6 @@
-.hero-preview {
-  display: flex;
-  max-width: 40rem;
-  flex-direction: column;
-  gap: 12px;
-  padding: 8px 0 16px;
-  color: var(--mat-sys-on-surface);
-
-  &__eyebrow {
-    color: var(--mat-sys-primary);
-    font-size: 0.75rem;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
-  &__title {
-    font-size: 2rem;
-    font-weight: 700;
-    line-height: 1.15;
-  }
-
-  &__copy { color: var(--mat-sys-on-surface-variant); }
-
-  &__action {
-    display: inline-flex;
-    width: fit-content;
-    margin-block-start: 8px;
-    padding: 10px 18px;
-    border-radius: 999px;
-    background-color: var(--mat-sys-primary);
-    color: var(--mat-sys-on-primary);
-    font-weight: 500;
-  }
+.studio-empty {
+  margin: 0;
+  color: var(--mat-sys-on-surface-variant);
+  font-size: 0.95rem;
+  line-height: 1.5;
 }

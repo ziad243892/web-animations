@@ -1,16 +1,3 @@
 <app-studio-page>
-  <div class="rating-preview" role="radiogroup" aria-label="Rating">
-    @for (star of stars; track star) {
-      <button
-        class="rating-preview__star"
-        type="button"
-        role="radio"
-        [attr.aria-checked]="value() === star"
-        [attr.aria-label]="star + ' of 5'"
-        (click)="setValue(star)"
-      >
-        {{ star <= value() ? '★' : '☆' }}
-      </button>
-    }
-  </div>
+  <p class="studio-empty">This playground is empty. Ready to rebuild.</p>
 </app-studio-page>

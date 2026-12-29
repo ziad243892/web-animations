@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { StudioPage } from '../../shared/studio-page/studio-page';
 
 @Component({
@@ -8,11 +8,4 @@ import { StudioPage } from '../../shared/studio-page/studio-page';
   styleUrl: './rating.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class Rating {
-  readonly value = signal(3);
-  readonly stars = [1, 2, 3, 4, 5];
-
-  setValue(star: number): void {
-    this.value.set(star);
-  }
-}
+export class Rating {}

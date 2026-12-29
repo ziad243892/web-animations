@@ -1,9 +1,6 @@
-.grid-list-preview {
-  max-width: 520px;
-
-  &__tile {
-    border-radius: 16px;
-    background-color: var(--mat-sys-primary-container);
-    color: var(--mat-sys-on-primary-container);
-  }
+.studio-empty {
+  margin: 0;
+  color: var(--mat-sys-on-surface-variant);
+  font-size: 0.95rem;
+  line-height: 1.5;
 }

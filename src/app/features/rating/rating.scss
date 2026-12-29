@@ -1,17 +1,6 @@
-.rating-preview {
-  display: flex;
-  gap: 4px;
-
-  &__star {
-    width: 44px;
-    height: 44px;
-    color: var(--mat-sys-primary);
-    font-size: 1.5rem;
-    line-height: 1;
-    border-radius: 12px;
-  }
-
-  &__star[aria-checked='true'] {
-    background-color: var(--mat-sys-primary-container);
-  }
+.studio-empty {
+  margin: 0;
+  color: var(--mat-sys-on-surface-variant);
+  font-size: 0.95rem;
+  line-height: 1.5;
 }

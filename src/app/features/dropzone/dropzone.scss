@@ -1,21 +1,6 @@
-.dropzone-preview {
-  display: grid;
-  min-height: 160px;
-  place-items: center;
-  border: 2px dashed var(--mat-sys-outline-variant);
-  border-radius: 16px;
+.studio-empty {
+  margin: 0;
   color: var(--mat-sys-on-surface-variant);
-  text-align: center;
-  transition:
-    border-color var(--mk-duration-state) var(--mk-ease-standard),
-    background-color var(--mk-duration-state) var(--mk-ease-standard),
-    color var(--mk-duration-hover) var(--mk-ease-standard),
-    transform var(--mk-duration-press) var(--mk-ease-standard);
-
-  &--active {
-    border-color: var(--mat-sys-primary);
-    background-color: var(--mat-sys-primary-container);
-    color: var(--mat-sys-on-primary-container);
-    transform: scale(1.01);
-  }
+  font-size: 0.95rem;
+  line-height: 1.5;
 }

@@ -5,14 +5,11 @@ import {
   computed,
   inject,
   linkedSignal,
-  signal,
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDividerModule } from '@angular/material/divider';
-import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
-import { MatInputModule } from '@angular/material/input';
 import { MatListModule } from '@angular/material/list';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatToolbarModule } from '@angular/material/toolbar';
@@ -37,8 +34,6 @@ import { MotionCoverageService } from '../motion/services/motion-coverage';
     MatListModule,
     MatTooltipModule,
     MatDividerModule,
-    MatFormFieldModule,
-    MatInputModule,
   ],
   templateUrl: './layout.html',
   styleUrl: './layout.scss',
@@ -55,24 +50,7 @@ export class Layout {
     this.coverage.start();
   }
 
-  readonly query = signal('');
-
-  readonly navGroups = computed(() => {
-    const needle = this.query().trim().toLowerCase();
-    if (!needle) {
-      return NAV_GROUPS;
-    }
-
-    return NAV_GROUPS.map((group) => ({
-      ...group,
-      items: group.items.filter(
-        (entry) =>
-          entry.label.toLowerCase().includes(needle) ||
-          entry.kicker.toLowerCase().includes(needle) ||
-          entry.kind.includes(needle),
-      ),
-    })).filter((group) => group.items.length > 0);
-  });
+  readonly navGroups = NAV_GROUPS;
 
   readonly isMobile = toSignal(
     this.breakpointObserver.observe('(max-width: 959px)').pipe(map((state) => state.matches)),
@@ -106,10 +84,5 @@ export class Layout {
     if (this.isMobile()) {
       this.sidenavOpened.set(false);
     }
-  }
-
-  onQueryInput(event: Event): void {
-    const target = event.target as HTMLInputElement | null;
-    this.query.set(target?.value ?? '');
   }
 }

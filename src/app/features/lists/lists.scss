@@ -1,7 +1,6 @@
-.lists-preview {
-  max-width: 520px;
-  border: 1px solid var(--mat-sys-outline-variant);
-  border-radius: 12px;
-  overflow: hidden;
-  background-color: var(--mat-sys-surface);
+.studio-empty {
+  margin: 0;
+  color: var(--mat-sys-on-surface-variant);
+  font-size: 0.95rem;
+  line-height: 1.5;
 }

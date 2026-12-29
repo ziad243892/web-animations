@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { StudioPage } from '../../shared/studio-page/studio-page';
 
 @Component({
@@ -8,10 +8,4 @@ import { StudioPage } from '../../shared/studio-page/studio-page';
   styleUrl: './speed-dial.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class SpeedDial {
-  readonly open = signal(false);
-
-  toggle(): void {
-    this.open.update((value) => !value);
-  }
-}
+export class SpeedDial {}

@@ -1,18 +1,3 @@
 <app-studio-page>
-  <div class="transfer-list-preview">
-    <ul aria-label="Available">
-      @for (item of available(); track item) {
-        <li>
-          <button type="button" (click)="moveRight(item)">{{ item }} →</button>
-        </li>
-      }
-    </ul>
-    <ul aria-label="Chosen">
-      @for (item of chosen(); track item) {
-        <li>
-          <button type="button" (click)="moveLeft(item)">← {{ item }}</button>
-        </li>
-      }
-    </ul>
-  </div>
+  <p class="studio-empty">This playground is empty. Ready to rebuild.</p>
 </app-studio-page>

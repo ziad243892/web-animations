@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { StudioPage } from '../../shared/studio-page/studio-page';
 
 @Component({
@@ -8,6 +8,4 @@ import { StudioPage } from '../../shared/studio-page/studio-page';
   styleUrl: './popover.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class Popover {
-  readonly open = signal(false);
-}
+export class Popover {}

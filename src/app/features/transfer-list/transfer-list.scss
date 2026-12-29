@@ -1,25 +1,6 @@
-.transfer-list-preview {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-
-  ul {
-    min-height: 160px;
-    padding: 8px;
-    border: 1px solid var(--mat-sys-outline-variant);
-    border-radius: 12px;
-  }
-
-  button {
-    width: 100%;
-    padding: 8px 10px;
-    border-radius: 8px;
-    color: var(--mat-sys-on-surface);
-    text-align: start;
-  }
-
-  button:hover,
-  button:focus-visible {
-    background-color: var(--mat-sys-surface-container);
-  }
+.studio-empty {
+  margin: 0;
+  color: var(--mat-sys-on-surface-variant);
+  font-size: 0.95rem;
+  line-height: 1.5;
 }

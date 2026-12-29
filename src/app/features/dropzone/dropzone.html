@@ -1,16 +1,3 @@
 <app-studio-page>
-  <div
-    class="dropzone-preview"
-    [class.dropzone-preview--active]="active()"
-    [class.mk-interactive--success]="received()"
-    role="button"
-    tabindex="0"
-    [attr.aria-label]="name()"
-    (dragover)="onDrag(true, $event)"
-    (dragleave)="onDrag(false, $event)"
-    (drop)="onDrop($event)"
-    (keydown.enter)="received.set(true)"
-  >
-    <p>{{ name() }}</p>
-  </div>
+  <p class="studio-empty">This playground is empty. Ready to rebuild.</p>
 </app-studio-page>

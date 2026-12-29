@@ -1,12 +1,6 @@
-.toggles-preview {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  align-items: flex-start;
-
-  &__radios {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px 20px;
-  }
+.studio-empty {
+  margin: 0;
+  color: var(--mat-sys-on-surface-variant);
+  font-size: 0.95rem;
+  line-height: 1.5;
 }

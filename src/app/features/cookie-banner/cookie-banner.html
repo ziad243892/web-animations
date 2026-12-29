@@ -1,12 +1,3 @@
 <app-studio-page>
-  <div class="cookie-banner-preview">
-    @if (visible()) {
-      <div class="cookie-banner-preview__bar" role="dialog" aria-label="Cookie consent">
-        <p>We use motion preferences only on this device.</p>
-        <button type="button" (click)="visible.set(false)">Accept</button>
-      </div>
-    } @else {
-      <button type="button" (click)="visible.set(true)">Show banner</button>
-    }
-  </div>
+  <p class="studio-empty">This playground is empty. Ready to rebuild.</p>
 </app-studio-page>

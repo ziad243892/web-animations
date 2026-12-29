@@ -1,12 +1,6 @@
-.semantic-preview {
-  max-width: 40rem;
-  color: var(--mat-sys-on-surface);
-  line-height: 1.7;
-
-  mark {
-    padding: 0 4px;
-    border-radius: 4px;
-    background-color: var(--mat-sys-tertiary-container);
-    color: var(--mat-sys-on-tertiary-container);
-  }
+.studio-empty {
+  margin: 0;
+  color: var(--mat-sys-on-surface-variant);
+  font-size: 0.95rem;
+  line-height: 1.5;
 }

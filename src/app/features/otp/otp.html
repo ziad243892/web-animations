@@ -1,7 +1,3 @@
 <app-studio-page>
-  <div class="otp-preview" role="group" aria-label="One-time code">
-    @for (slot of slots; track slot) {
-      <input class="otp-preview__box" type="text" inputmode="numeric" maxlength="1" [attr.aria-label]="'Digit ' + (slot + 1)" />
-    }
-  </div>
+  <p class="studio-empty">This playground is empty. Ready to rebuild.</p>
 </app-studio-page>

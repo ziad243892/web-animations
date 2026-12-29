@@ -35,19 +35,9 @@
     view-transition-name: shell-drawer;
   }
 
-  &__search {
-    padding: 0 16px 8px;
-  }
-
   &__nav {
     padding-block: 8px 24px;
     @include mat.list-density(-2);
-  }
-
-  &__empty {
-    padding: 16px;
-    color: var(--mat-sys-on-surface-variant);
-    font-size: 0.875rem;
   }
 
   &__group {

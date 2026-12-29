@@ -1,15 +1,11 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { MatProgressBarModule } from '@angular/material/progress-bar';
-import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { StudioPage } from '../../shared/studio-page/studio-page';
 
 @Component({
   selector: 'app-progress',
-  imports: [StudioPage, MatProgressBarModule, MatProgressSpinnerModule],
+  imports: [StudioPage],
   templateUrl: './progress.html',
   styleUrl: './progress.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class Progress {
-  readonly value = signal(62);
-}
+export class Progress {}

@@ -1,11 +1,6 @@
-.tables-preview {
-  overflow-x: auto;
-  border: 1px solid var(--mat-sys-outline-variant);
-  border-radius: 12px;
-  background-color: var(--mat-sys-surface);
-
-  &__table {
-    width: 100%;
-    background-color: transparent;
-  }
+.studio-empty {
+  margin: 0;
+  color: var(--mat-sys-on-surface-variant);
+  font-size: 0.95rem;
+  line-height: 1.5;
 }

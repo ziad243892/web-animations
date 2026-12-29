@@ -1,17 +1,6 @@
-.empty-state-preview {
-  display: flex;
-  max-width: 28rem;
-  flex-direction: column;
-  gap: 8px;
-  align-items: flex-start;
-  padding: 24px 8px;
-  color: var(--mat-sys-on-surface);
-
-  &__title { font-size: 1.15rem; font-weight: 500; }
-  &__copy { color: var(--mat-sys-on-surface-variant); }
-  &__action {
-    margin-block-start: 8px;
-    color: var(--mat-sys-primary);
-    font-weight: 500;
-  }
+.studio-empty {
+  margin: 0;
+  color: var(--mat-sys-on-surface-variant);
+  font-size: 0.95rem;
+  line-height: 1.5;
 }

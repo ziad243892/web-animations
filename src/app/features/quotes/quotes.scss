@@ -1,20 +1,6 @@
-.quotes-preview {
-  max-width: 36rem;
-  padding: 20px 24px;
-  border-inline-start: 4px solid var(--mat-sys-primary);
-  border-radius: 0 16px 16px 0;
-  background-color: var(--mat-sys-surface-container-low);
-
-  &__text {
-    color: var(--mat-sys-on-surface);
-    font-size: 1.25rem;
-    line-height: 1.5;
-  }
-
-  &__cite {
-    display: block;
-    margin-block-start: 12px;
-    color: var(--mat-sys-on-surface-variant);
-    font-style: normal;
-  }
+.studio-empty {
+  margin: 0;
+  color: var(--mat-sys-on-surface-variant);
+  font-size: 0.95rem;
+  line-height: 1.5;
 }

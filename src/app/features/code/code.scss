@@ -1,23 +1,6 @@
-.code-preview {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  color: var(--mat-sys-on-surface);
-
-  &__inline {
-    padding: 0 6px;
-    border-radius: 6px;
-    background-color: var(--mat-sys-surface-container-high);
-    font-family: ui-monospace, monospace;
-  }
-
-  &__block {
-    padding: 16px;
-    overflow-x: auto;
-    border-radius: 12px;
-    background-color: var(--mat-sys-surface-container);
-    font-family: ui-monospace, monospace;
-    font-size: 0.875rem;
-    line-height: 1.5;
-  }
+.studio-empty {
+  margin: 0;
+  color: var(--mat-sys-on-surface-variant);
+  font-size: 0.95rem;
+  line-height: 1.5;
 }

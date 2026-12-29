@@ -8,6 +8,4 @@ import { StudioPage } from '../../shared/studio-page/studio-page';
   styleUrl: './otp.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class Otp {
-  readonly slots = [0, 1, 2, 3, 4, 5];
-}
+export class Otp {}

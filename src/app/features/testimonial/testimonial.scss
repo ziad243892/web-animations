@@ -1,20 +1,6 @@
-.testimonial-preview {
-  max-width: 28rem;
-  padding: 20px;
-  border-radius: 16px;
-  background-color: var(--mat-sys-surface-container-low);
-  color: var(--mat-sys-on-surface);
-
-  blockquote {
-    font-size: 1.15rem;
-    line-height: 1.5;
-  }
-
-  figcaption {
-    display: flex;
-    flex-direction: column;
-    margin-block-start: 16px;
-    color: var(--mat-sys-on-surface-variant);
-    font-size: 0.875rem;
-  }
+.studio-empty {
+  margin: 0;
+  color: var(--mat-sys-on-surface-variant);
+  font-size: 0.95rem;
+  line-height: 1.5;
 }

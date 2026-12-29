@@ -19,25 +19,9 @@
         </div>
       </div>
 
-      <div class="app-shell__search">
-        <mat-form-field appearance="outline" subscriptSizing="dynamic">
-          <mat-label>Search elements</mat-label>
-          <mat-icon matPrefix>search</mat-icon>
-          <input
-            matInput
-            type="search"
-            [value]="query()"
-            (input)="onQueryInput($event)"
-          />
-        </mat-form-field>
-      </div>
-
       <nav class="app-shell__nav" aria-label="Element playgrounds">
         <mat-nav-list>
-          @if (navGroups().length === 0) {
-            <p class="app-shell__empty">No elements match that search.</p>
-          }
-          @for (group of navGroups(); track group.label) {
+          @for (group of navGroups; track group.label) {
             <div mat-subheader class="app-shell__group">{{ group.label }}</div>
             @for (item of group.items; track item.path) {
               <a

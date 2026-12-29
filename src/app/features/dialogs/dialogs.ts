@@ -1,24 +1,11 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { MatButtonModule } from '@angular/material/button';
-import { MatDialog } from '@angular/material/dialog';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { StudioPage } from '../../shared/studio-page/studio-page';
-import { DialogPreview } from './dialog-preview';
 
 @Component({
   selector: 'app-dialogs',
-  imports: [StudioPage, MatButtonModule],
+  imports: [StudioPage],
   templateUrl: './dialogs.html',
   styleUrl: './dialogs.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class Dialogs {
-  private readonly dialog = inject(MatDialog);
-
-  openPreview(): void {
-    this.dialog.open(DialogPreview, {
-      width: 'min(420px, calc(100vw - 32px))',
-      autoFocus: 'first-tabbable',
-      ariaModal: true,
-    });
-  }
-}
+export class Dialogs {}

@@ -1,5 +1,6 @@
-.chips-preview {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+.studio-empty {
+  margin: 0;
+  color: var(--mat-sys-on-surface-variant);
+  font-size: 0.95rem;
+  line-height: 1.5;
 }
