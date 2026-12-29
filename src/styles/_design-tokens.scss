@@ -23,6 +23,12 @@ $token-overrides: ();
     ),
     map.merge(colors.$color-overrides, $token-overrides)
   );
+
+  @include mat.dialog-overrides(
+    (
+      container-color: var(--mat-sys-surface-container-highest),
+    )
+  );
 }
 
 @function mat-sys($token) {

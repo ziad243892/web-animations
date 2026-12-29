@@ -1,0 +1,12 @@
+<app-studio-page>
+  <button class="lightbox-preview__thumb" type="button" (click)="open.set(true)" aria-label="Open image">
+    Open still
+  </button>
+  @if (open()) {
+    <div class="lightbox-preview" role="dialog" aria-modal="true" aria-label="Image">
+      <button class="lightbox-preview__stage" type="button" (click)="open.set(false)" aria-label="Close">
+        <span class="lightbox-preview__frame"></span>
+      </button>
+    </div>
+  }
+</app-studio-page>

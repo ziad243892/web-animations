@@ -1,0 +1,29 @@
+.carousel-preview {
+  display: flex;
+  max-width: 420px;
+  flex-direction: column;
+  gap: 12px;
+
+  &__slide {
+    display: grid;
+    min-height: 140px;
+    place-items: center;
+    border-radius: 16px;
+    background-color: var(--mat-sys-primary-container);
+    color: var(--mat-sys-on-primary-container);
+    font-size: 1.25rem;
+    font-weight: 500;
+  }
+
+  &__nav {
+    display: flex;
+    gap: 8px;
+  }
+
+  button {
+    padding: 8px 14px;
+    border-radius: 999px;
+    background-color: var(--mat-sys-surface-container-high);
+    color: var(--mat-sys-on-surface);
+  }
+}

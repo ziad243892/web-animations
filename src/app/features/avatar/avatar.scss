@@ -1,0 +1,32 @@
+.avatar-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+
+  &__face {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    border-radius: 50%;
+    background-color: var(--mat-sys-primary-container);
+    color: var(--mat-sys-on-primary-container);
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+
+  &__face--image {
+    background: linear-gradient(135deg, var(--mat-sys-primary), var(--mat-sys-tertiary));
+    color: var(--mat-sys-on-primary);
+  }
+
+  &__stack {
+    display: flex;
+  }
+
+  &__stack &__face {
+    margin-inline-start: -8px;
+    border: 2px solid var(--mat-sys-surface-container-lowest);
+  }
+}

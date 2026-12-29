@@ -1,0 +1,15 @@
+.dropzone-preview {
+  display: grid;
+  min-height: 160px;
+  place-items: center;
+  border: 2px dashed var(--mat-sys-outline-variant);
+  border-radius: 16px;
+  color: var(--mat-sys-on-surface-variant);
+  text-align: center;
+
+  &--active {
+    border-color: var(--mat-sys-primary);
+    background-color: var(--mat-sys-primary-container);
+    color: var(--mat-sys-on-primary-container);
+  }
+}

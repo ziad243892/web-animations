@@ -1,0 +1,13 @@
+.typography-preview {
+  display: flex;
+  max-width: 40rem;
+  flex-direction: column;
+  gap: 12px;
+  color: var(--mat-sys-on-surface);
+
+  &__display {
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+}

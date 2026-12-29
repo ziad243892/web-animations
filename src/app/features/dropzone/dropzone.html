@@ -1,0 +1,11 @@
+<app-studio-page>
+  <div
+    class="dropzone-preview"
+    [class.dropzone-preview--active]="active()"
+    (dragover)="onDrag(true, $event)"
+    (dragleave)="onDrag(false, $event)"
+    (drop)="onDrop($event)"
+  >
+    <p>{{ name() }}</p>
+  </div>
+</app-studio-page>

@@ -1,0 +1,11 @@
+<app-studio-page>
+  <mat-form-field appearance="outline" class="autocomplete-preview">
+    <mat-label>Motion name</mat-label>
+    <input matInput [formControl]="control" [matAutocomplete]="auto" />
+    <mat-autocomplete #auto="matAutocomplete">
+      @for (option of filtered(); track option) {
+        <mat-option [value]="option">{{ option }}</mat-option>
+      }
+    </mat-autocomplete>
+  </mat-form-field>
+</app-studio-page>

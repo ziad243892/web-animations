@@ -1,6 +1,7 @@
 @use 'styles/reset';
 @use 'styles/fonts';
 @use 'styles/design-tokens';
+@use 'styles/motion';
 
 html {
   height: 100%;
@@ -21,4 +22,22 @@ body {
   color: var(--mat-sys-on-surface);
   margin: 0;
   height: 100%;
+}
+
+app-root {
+  display: block;
+  height: 100%;
+}
+
+.app-shell__drawer .mat-drawer-inner-container {
+  scrollbar-width: thin;
+  scrollbar-color: var(--mat-sys-outline-variant) transparent;
+}
+
+.app-shell__search .mat-mdc-form-field {
+  width: 100%;
+}
+
+.cdk-overlay-pane.mat-mdc-dialog-panel .mdc-dialog__surface {
+  border: 1px solid var(--mat-sys-outline-variant);
 }

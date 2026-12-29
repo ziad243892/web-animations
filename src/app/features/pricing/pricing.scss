@@ -1,0 +1,26 @@
+.pricing-preview {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+
+  &__plan {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 20px;
+    border: 1px solid var(--mat-sys-outline-variant);
+    border-radius: 16px;
+    color: var(--mat-sys-on-surface);
+  }
+
+  &__plan--featured {
+    border-color: var(--mat-sys-primary);
+    background-color: var(--mat-sys-primary-container);
+    color: var(--mat-sys-on-primary-container);
+  }
+
+  &__price {
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
+}

@@ -1,0 +1,11 @@
+<app-studio-page>
+  <mat-paginator
+    class="pagination-preview"
+    [length]="length"
+    [pageSize]="pageSize"
+    [pageIndex]="pageIndex()"
+    [pageSizeOptions]="[5, 10, 25]"
+    aria-label="Select page"
+    (page)="onPage($event)"
+  ></mat-paginator>
+</app-studio-page>

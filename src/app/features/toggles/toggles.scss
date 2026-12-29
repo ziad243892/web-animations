@@ -1,0 +1,12 @@
+.toggles-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: flex-start;
+
+  &__radios {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+  }
+}

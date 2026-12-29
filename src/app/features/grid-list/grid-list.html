@@ -1,0 +1,7 @@
+<app-studio-page>
+  <mat-grid-list class="grid-list-preview" cols="2" rowHeight="96px" gutterSize="12px">
+    @for (tile of tiles; track tile) {
+      <mat-grid-tile class="grid-list-preview__tile">{{ tile }}</mat-grid-tile>
+    }
+  </mat-grid-list>
+</app-studio-page>

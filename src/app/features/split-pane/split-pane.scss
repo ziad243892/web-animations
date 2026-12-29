@@ -1,0 +1,40 @@
+.split-pane-preview {
+  display: flex;
+  min-height: 180px;
+  gap: 0;
+  overflow: hidden;
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: 16px;
+
+  &__pane {
+    display: grid;
+    flex: 1 1 auto;
+    place-items: center;
+    background-color: var(--mat-sys-surface-container-low);
+    color: var(--mat-sys-on-surface);
+  }
+
+  &__pane:last-child {
+    background-color: var(--mat-sys-surface-container);
+  }
+
+  &__gutter {
+    display: grid;
+    width: 16px;
+    place-items: center;
+    background-color: var(--mat-sys-surface-container-high);
+  }
+
+  input[type='range'] {
+    width: 120px;
+    transform: rotate(90deg);
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}

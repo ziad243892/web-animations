@@ -1,0 +1,7 @@
+<app-studio-page>
+  <label class="color-picker-preview">
+    <span>Accent</span>
+    <input type="color" [value]="color()" (input)="onColor($event)" />
+    <span class="color-picker-preview__swatch" [style.background-color]="color()">{{ color() }}</span>
+  </label>
+</app-studio-page>

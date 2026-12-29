@@ -1,0 +1,27 @@
+.cards-preview {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+
+  &__item {
+    height: 100%;
+    background-color: var(--mat-sys-surface-container-low);
+    transition: transform 180ms ease;
+
+    &:hover {
+      transform: translateY(-4px);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cards-preview {
+    &__item {
+      transition: none;
+
+      &:hover {
+        transform: none;
+      }
+    }
+  }
+}

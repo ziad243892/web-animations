@@ -1,0 +1,17 @@
+<app-studio-page>
+  <div class="context-menu-preview" (contextmenu)="onContextMenu($event)" (click)="close()">
+    <p>Right-click this stage.</p>
+    @if (open()) {
+      <ul
+        class="context-menu-preview__menu"
+        role="menu"
+        [style.left.px]="x()"
+        [style.top.px]="y()"
+      >
+        <li role="menuitem">Duplicate</li>
+        <li role="menuitem">Rename</li>
+        <li role="menuitem">Delete</li>
+      </ul>
+    }
+  </div>
+</app-studio-page>

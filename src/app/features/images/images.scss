@@ -1,0 +1,7 @@
+.images-preview {
+  &__frame {
+    width: min(100%, 480px);
+    height: auto;
+    border-radius: 16px;
+  }
+}

@@ -1,0 +1,26 @@
+.command-palette-preview {
+  max-width: 420px;
+  overflow: hidden;
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: 16px;
+  background-color: var(--mat-sys-surface-container-lowest);
+
+  &__field {
+    width: 100%;
+    padding: 14px 16px;
+    border: 0;
+    border-block-end: 1px solid var(--mat-sys-outline-variant);
+    background: transparent;
+    color: var(--mat-sys-on-surface);
+  }
+
+  &__list a {
+    display: block;
+    padding: 10px 16px;
+    color: var(--mat-sys-on-surface);
+  }
+
+  &__list a:hover {
+    background-color: var(--mat-sys-surface-container);
+  }
+}

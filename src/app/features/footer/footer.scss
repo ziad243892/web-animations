@@ -1,0 +1,20 @@
+.footer-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-block: 8px;
+  border-block-start: 1px solid var(--mat-sys-outline-variant);
+
+  &__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  a { color: var(--mat-sys-primary); }
+
+  &__legal {
+    color: var(--mat-sys-on-surface-variant);
+    font-size: 0.8125rem;
+  }
+}

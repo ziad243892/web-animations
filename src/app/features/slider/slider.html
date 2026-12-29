@@ -1,0 +1,8 @@
+<app-studio-page>
+  <div class="slider-preview">
+    <label class="slider-preview__label" for="duration">Duration {{ duration.value }}ms</label>
+    <mat-slider min="80" max="800" step="20" discrete>
+      <input id="duration" matSliderThumb [formControl]="duration" />
+    </mat-slider>
+  </div>
+</app-studio-page>

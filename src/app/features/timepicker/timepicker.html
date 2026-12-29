@@ -1,0 +1,8 @@
+<app-studio-page>
+  <mat-form-field appearance="outline" class="timepicker-preview">
+    <mat-label>Time</mat-label>
+    <input matInput [matTimepicker]="picker" [formControl]="control" />
+    <mat-timepicker-toggle matIconSuffix [for]="picker"></mat-timepicker-toggle>
+    <mat-timepicker #picker></mat-timepicker>
+  </mat-form-field>
+</app-studio-page>

@@ -1,0 +1,21 @@
+<app-studio-page
+  kicker="Motion lab"
+  lede="A studio for interaction design — pick an element and explore how it can move."
+>
+  <div class="overview-grid">
+    @for (item of destinations; track item.path) {
+      <a class="overview-card" [routerLink]="item.path">
+        <span class="overview-card__icon" aria-hidden="true">
+          <mat-icon>{{ item.icon }}</mat-icon>
+        </span>
+        <span class="overview-card__kicker">
+          {{ item.kicker }}
+          ·
+          {{ item.kind === 'material' ? 'Material' : 'HTML' }}
+        </span>
+        <span class="overview-card__title">{{ item.label }}</span>
+        <span class="overview-card__lede">{{ item.lede }}</span>
+      </a>
+    }
+  </div>
+</app-studio-page>

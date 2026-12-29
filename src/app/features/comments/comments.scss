@@ -1,0 +1,16 @@
+.comments-preview {
+  display: flex;
+  max-width: 420px;
+  flex-direction: column;
+  gap: 12px;
+  color: var(--mat-sys-on-surface);
+
+  li {
+    padding-block-end: 12px;
+    border-block-end: 1px solid var(--mat-sys-outline-variant);
+  }
+
+  p {
+    color: var(--mat-sys-on-surface-variant);
+  }
+}

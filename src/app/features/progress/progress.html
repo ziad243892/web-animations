@@ -1,0 +1,21 @@
+<app-studio-page
+  kicker="Feedback"
+  lede="Determinate and indeterminate motion that reports work in progress."
+>
+  <div class="progress-preview">
+    <div class="progress-preview__block">
+      <p class="progress-preview__label">Determinate</p>
+      <mat-progress-bar mode="determinate" [value]="value()"></mat-progress-bar>
+    </div>
+
+    <div class="progress-preview__block">
+      <p class="progress-preview__label">Indeterminate</p>
+      <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+    </div>
+
+    <div class="progress-preview__spinners">
+      <mat-progress-spinner mode="determinate" [value]="value()" diameter="48"></mat-progress-spinner>
+      <mat-progress-spinner mode="indeterminate" diameter="48"></mat-progress-spinner>
+    </div>
+  </div>
+</app-studio-page>

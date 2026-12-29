@@ -1,0 +1,23 @@
+.tree-preview {
+  max-width: 360px;
+
+  &__row {
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+  }
+
+  &__leaf {
+    display: block;
+    padding-inline-start: 40px;
+    line-height: 40px;
+  }
+
+  &__children {
+    padding-inline-start: 16px;
+  }
+
+  &__children--hidden {
+    display: none;
+  }
+}

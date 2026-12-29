@@ -1,0 +1,8 @@
+<app-studio-page>
+  <mat-form-field appearance="outline" class="datepicker-preview">
+    <mat-label>Date</mat-label>
+    <input matInput [matDatepicker]="picker" [formControl]="control" />
+    <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+    <mat-datepicker #picker></mat-datepicker>
+  </mat-form-field>
+</app-studio-page>

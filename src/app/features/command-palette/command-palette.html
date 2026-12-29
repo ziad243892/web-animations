@@ -1,0 +1,18 @@
+<app-studio-page>
+  <div class="command-palette-preview">
+    <input
+      class="command-palette-preview__field"
+      type="search"
+      placeholder="Jump to an element"
+      [value]="query()"
+      (input)="onQuery($event)"
+    />
+    <ul class="command-palette-preview__list">
+      @for (item of matches(); track item.path) {
+        <li>
+          <a [routerLink]="item.path">{{ item.label }}</a>
+        </li>
+      }
+    </ul>
+  </div>
+</app-studio-page>

@@ -1,0 +1,21 @@
+<section class="studio-page">
+  @if (resolvedKicker() || resolvedLede() || kindLabel()) {
+    <header class="studio-page__intro">
+      <div class="studio-page__meta">
+        @if (resolvedKicker()) {
+          <p class="studio-page__kicker">{{ resolvedKicker() }}</p>
+        }
+        @if (kindLabel()) {
+          <p class="studio-page__kind">{{ kindLabel() }}</p>
+        }
+      </div>
+      @if (resolvedLede()) {
+        <p class="studio-page__lede">{{ resolvedLede() }}</p>
+      }
+    </header>
+  }
+
+  <div class="studio-page__canvas">
+    <ng-content />
+  </div>
+</section>

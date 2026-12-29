@@ -1,0 +1,14 @@
+<app-studio-page
+  kicker="Surfaces"
+  lede="Rows that select, expand, and reorder with a shared rhythm."
+>
+  <mat-list class="lists-preview">
+    @for (row of rows; track row.title) {
+      <mat-list-item>
+        <mat-icon matListItemIcon aria-hidden="true">{{ row.icon }}</mat-icon>
+        <span matListItemTitle>{{ row.title }}</span>
+        <span matListItemLine>{{ row.copy }}</span>
+      </mat-list-item>
+    }
+  </mat-list>
+</app-studio-page>

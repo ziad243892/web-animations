@@ -1,0 +1,32 @@
+<app-studio-page
+  kicker="Inputs"
+  lede="Full compositions — labels, validation, and submit that stay in sync."
+>
+  <form class="forms-preview" [formGroup]="form" (ngSubmit)="submit()">
+    <mat-form-field appearance="outline">
+      <mat-label>Name</mat-label>
+      <input matInput formControlName="name" autocomplete="name" />
+      @if (form.controls.name.invalid && form.controls.name.touched) {
+        <mat-error>Name is required</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Email</mat-label>
+      <input matInput type="email" formControlName="email" autocomplete="email" />
+      @if (form.controls.email.invalid && form.controls.email.touched) {
+        <mat-error>Enter a valid email</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Note</mat-label>
+      <textarea matInput rows="3" formControlName="note"></textarea>
+    </mat-form-field>
+
+    <div class="forms-preview__actions">
+      <button mat-flat-button type="submit">Submit</button>
+      <button mat-button type="button" (click)="form.reset()">Clear</button>
+    </div>
+  </form>
+</app-studio-page>

@@ -1,0 +1,15 @@
+.color-picker-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  color: var(--mat-sys-on-surface);
+
+  &__swatch {
+    padding: 6px 10px;
+    border-radius: 8px;
+    color: var(--mat-sys-on-primary);
+    font-family: ui-monospace, monospace;
+    font-size: 0.8125rem;
+  }
+}

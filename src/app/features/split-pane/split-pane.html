@@ -1,0 +1,10 @@
+<app-studio-page>
+  <div class="split-pane-preview">
+    <div class="split-pane-preview__pane" [style.flex-basis.%]="start()">Inspector</div>
+    <label class="split-pane-preview__gutter">
+      <span class="visually-hidden">Resize panes</span>
+      <input type="range" min="24" max="76" [value]="start()" (input)="onInput($event)" />
+    </label>
+    <div class="split-pane-preview__pane">Canvas</div>
+  </div>
+</app-studio-page>

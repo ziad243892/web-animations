@@ -1,0 +1,20 @@
+<app-studio-page>
+  <div class="speed-dial-preview">
+    @if (open()) {
+      <div class="speed-dial-preview__actions">
+        <button type="button">Share</button>
+        <button type="button">Copy</button>
+        <button type="button">Edit</button>
+      </div>
+    }
+    <button
+      class="speed-dial-preview__fab"
+      type="button"
+      [attr.aria-expanded]="open()"
+      aria-label="Toggle actions"
+      (click)="toggle()"
+    >
+      {{ open() ? '×' : '+' }}
+    </button>
+  </div>
+</app-studio-page>

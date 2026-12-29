@@ -1,0 +1,16 @@
+.keyboard-preview {
+  color: var(--mat-sys-on-surface);
+
+  &__key {
+    display: inline-grid;
+    min-width: 1.75rem;
+    padding: 2px 8px;
+    place-items: center;
+    border: 1px solid var(--mat-sys-outline-variant);
+    border-radius: 6px;
+    background-color: var(--mat-sys-surface-container);
+    box-shadow: 0 1px 0 var(--mat-sys-outline-variant);
+    font-family: ui-monospace, monospace;
+    font-size: 0.8125rem;
+  }
+}

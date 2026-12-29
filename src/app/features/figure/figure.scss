@@ -1,0 +1,15 @@
+.figure-preview {
+  max-width: 360px;
+
+  &__media {
+    height: 180px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--mat-sys-primary), var(--mat-sys-tertiary));
+  }
+
+  &__caption {
+    margin-block-start: 8px;
+    color: var(--mat-sys-on-surface-variant);
+    font-size: 0.875rem;
+  }
+}

@@ -1,0 +1,11 @@
+.tables-preview {
+  overflow-x: auto;
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: 12px;
+  background-color: var(--mat-sys-surface);
+
+  &__table {
+    width: 100%;
+    background-color: transparent;
+  }
+}
