@@ -1,0 +1,30 @@
+@use 'sass:map';
+@use '@angular/material' as mat;
+@use 'colors';
+
+$typography-config: (
+  plain-family: Poppins,
+  brand-family: Poppins,
+  regular-weight: 400,
+  medium-weight: 500,
+  bold-weight: 700,
+);
+
+$density-scale: 0;
+
+$token-overrides: ();
+
+@mixin apply-material-theme() {
+  @include mat.theme(
+    (
+      color: colors.$color-config,
+      typography: $typography-config,
+      density: $density-scale,
+    ),
+    map.merge(colors.$color-overrides, $token-overrides)
+  );
+}
+
+@function mat-sys($token) {
+  @return var(--mat-sys-#{$token});
+}

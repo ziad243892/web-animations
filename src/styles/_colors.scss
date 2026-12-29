@@ -1,0 +1,9 @@
+@use '@angular/material' as mat;
+
+$color-config: (
+  primary: mat.$azure-palette,
+  tertiary: mat.$blue-palette,
+  theme-type: color-scheme,
+);
+
+$color-overrides: ();
