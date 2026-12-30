@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, input, linkedSignal } from '@angular/core';
 import { MatExpansionModule } from '@angular/material/expansion';
+import { MatIconModule } from '@angular/material/icon';
 import {
   ACCORDION_BODY_AR,
   ACCORDION_BODY_EN,
@@ -11,7 +12,7 @@ import {
 
 @Component({
   selector: 'app-ds-accordion-demo',
-  imports: [MatExpansionModule],
+  imports: [MatExpansionModule, MatIconModule],
   host: {
     class: 'ds-accordion-demo',
   },
@@ -31,14 +32,23 @@ import {
         [expanded]="expanded()"
         (expandedChange)="expanded.set($event)"
         [disabled]="specValue.disabled"
-        [togglePosition]="specValue.iconAlignment === 'leading' ? 'before' : 'after'"
+        [hideToggle]="true"
       >
-        <mat-expansion-panel-header [attr.dir]="specValue.rtl ? 'rtl' : 'ltr'">
-          <mat-panel-title
-            class="ds-accordion__title"
-            [attr.lang]="specValue.rtl ? 'ar' : null"
-          >
-            {{ specValue.rtl ? titleAr : titleEn }}
+        <mat-expansion-panel-header>
+          <mat-panel-title class="ds-accordion__header">
+            @if (iconBeforeTitle()) {
+              <mat-icon class="ds-accordion__icon" aria-hidden="true">{{ iconName() }}</mat-icon>
+            }
+            <span
+              class="ds-accordion__title"
+              [attr.lang]="specValue.rtl ? 'ar' : null"
+              [attr.dir]="specValue.rtl ? 'rtl' : 'ltr'"
+            >
+              {{ specValue.rtl ? titleAr : titleEn }}
+            </span>
+            @if (!iconBeforeTitle()) {
+              <mat-icon class="ds-accordion__icon ds-accordion__icon--end" aria-hidden="true">{{ iconName() }}</mat-icon>
+            }
           </mat-panel-title>
         </mat-expansion-panel-header>
         <p
@@ -65,5 +75,15 @@ export class DsAccordionDemo {
 
   hostClass(): string {
     return demoHostClass(this.spec());
+  }
+
+  /** Figma DOM order: RTL trailing & LTR leading put the icon before the title. */
+  iconBeforeTitle(): boolean {
+    const specValue = this.spec();
+    return specValue.rtl === (specValue.iconAlignment === 'trailing');
+  }
+
+  iconName(): string {
+    return this.expanded() ? 'keyboard_arrow_up' : 'keyboard_arrow_down';
   }
 }

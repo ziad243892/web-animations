@@ -1,12 +1,13 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { MatExpansionModule } from '@angular/material/expansion';
+import { MatIconModule } from '@angular/material/icon';
 import { ACCORDION_BODY_EN, ACCORDION_TITLE_EN } from './accordion-demo.model';
 
 const STACK_ITEMS = [
   {
     id: 'one',
-    title: 'First panel',
-    body: 'Material expansion uses a height transition on the panel body. Open multiple panels because this accordion has multi enabled.',
+    title: ACCORDION_TITLE_EN,
+    body: 'Open panels independently — same Alkhwarizmi header, borders, and keyboard arrow icons as the spec matrix.',
   },
   {
     id: 'two',
@@ -16,27 +17,32 @@ const STACK_ITEMS = [
   {
     id: 'three',
     title: 'Third panel',
-    body: 'The header shows the M3 hover and focus state layer while the chevron rotates with the built-in indicator animation.',
+    body: 'Body copy uses Text md/Plain (#384250) with 6px padding inside the bordered container.',
   },
 ] as const;
 
 @Component({
   selector: 'app-ds-accordion-stack',
-  imports: [MatExpansionModule],
+  imports: [MatExpansionModule, MatIconModule],
   host: {
     class: 'ds-accordion-stack',
   },
   template: `
-    <mat-accordion
-      class="ds-accordion-group ds-accordion-group--stack"
-      displayMode="flat"
-      multi
-    >
-      @for (item of items; track item.id) {
-        <mat-expansion-panel class="ds-accordion ds-accordion--icon-trailing">
+    <mat-accordion class="ds-accordion-group ds-accordion-group--stack" displayMode="flat" multi>
+      @for (item of items; track item.id; let index = $index) {
+        <mat-expansion-panel
+          class="ds-accordion ds-accordion--icon-trailing"
+          [expanded]="openIds().has(item.id)"
+          (expandedChange)="setOpen(item.id, $event)"
+          [hideToggle]="true"
+        >
           <mat-expansion-panel-header>
-            <mat-panel-title class="ds-accordion__title">{{ item.title }}</mat-panel-title>
-            <mat-panel-description class="ds-accordion-stack__hint">{{ item.id }}</mat-panel-description>
+            <mat-panel-title class="ds-accordion__header">
+              <span class="ds-accordion__title">{{ item.title }}</span>
+              <mat-icon class="ds-accordion__icon ds-accordion__icon--end" aria-hidden="true">
+                {{ openIds().has(item.id) ? 'keyboard_arrow_up' : 'keyboard_arrow_down' }}
+              </mat-icon>
+            </mat-panel-title>
           </mat-expansion-panel-header>
           <p class="ds-accordion__body">{{ item.body }}</p>
         </mat-expansion-panel>
@@ -49,16 +55,22 @@ const STACK_ITEMS = [
       width: 100%;
       max-width: 350px;
     }
-
-    .ds-accordion-stack__hint {
-      flex-grow: 0;
-      color: var(--ds-accordion-body);
-      font-size: 0.75rem;
-      font-weight: 400;
-    }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DsAccordionStack {
   readonly items = STACK_ITEMS;
+  readonly openIds = signal(new Set<string>(['one']));
+
+  setOpen(id: string, open: boolean): void {
+    this.openIds.update((current) => {
+      const next = new Set(current);
+      if (open) {
+        next.add(id);
+      } else {
+        next.delete(id);
+      }
+      return next;
+    });
+  }
 }
