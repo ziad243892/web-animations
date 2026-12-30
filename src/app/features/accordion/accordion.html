@@ -1,0 +1,97 @@
+<div
+  class="accordion-surface"
+  [attr.data-surface-theme]="surfaceTheme()"
+>
+  <div class="accordion-surface__toolbar">
+    <p class="accordion-surface__toolbar-copy">
+      Preview the accordion matrix on a dedicated light or dark surface without changing the app theme.
+    </p>
+    <button
+      mat-stroked-button
+      type="button"
+      class="accordion-surface__toggle"
+      (click)="toggleSurfaceTheme()"
+      [attr.aria-pressed]="surfaceDark()"
+      [attr.aria-label]="surfaceDark() ? 'Switch accordion preview to light surface' : 'Switch accordion preview to dark surface'"
+    >
+      <mat-icon aria-hidden="true">{{ surfaceDark() ? 'light_mode' : 'dark_mode' }}</mat-icon>
+      {{ surfaceDark() ? 'Light surface' : 'Dark surface' }}
+    </button>
+  </div>
+
+  <app-studio-page>
+    <section class="accordion-playground">
+      <header class="accordion-playground__header">
+        <h2 class="accordion-playground__title">Material motion</h2>
+        <p class="accordion-playground__copy">
+          Click headers to run Angular Material expansion animations — chevron indicator, body height transition, and M3 hover or focus layers.
+        </p>
+      </header>
+      <app-ds-accordion-stack />
+    </section>
+
+    @for (section of sections; track section.id) {
+      <section class="accordion-board">
+        <header class="accordion-board__header">
+          <h2 class="accordion-board__title">{{ section.title }}</h2>
+          <p class="accordion-board__copy">{{ section.copy }}</p>
+        </header>
+
+        <div class="accordion-board__locale">
+          <h3 class="accordion-board__locale-title">English (LTR)</h3>
+          <div
+            class="accordion-board__matrix accordion-board__matrix--head"
+            [style.--accordion-matrix-cols]="matrixCols"
+          >
+            <span class="accordion-board__size" aria-hidden="true"></span>
+            <span class="accordion-board__col">Collapsed</span>
+            <span class="accordion-board__col">Expanded</span>
+          </div>
+          @for (row of section.ltr; track row.sizeLabel) {
+            <div
+              class="accordion-board__matrix"
+              [style.--accordion-matrix-cols]="matrixCols"
+            >
+              <span class="accordion-board__size">{{ row.sizeLabel }}</span>
+              @for (spec of row.specs; track specKey(spec)) {
+                <app-ds-accordion-demo [spec]="spec" />
+              }
+            </div>
+          }
+        </div>
+
+        <div class="accordion-board__locale">
+          <h3 class="accordion-board__locale-title">Arabic (RTL)</h3>
+          <div
+            class="accordion-board__matrix accordion-board__matrix--head"
+            [style.--accordion-matrix-cols]="matrixCols"
+          >
+            <span class="accordion-board__size" aria-hidden="true"></span>
+            <span class="accordion-board__col">Collapsed</span>
+            <span class="accordion-board__col">Expanded</span>
+          </div>
+          @for (row of section.rtl; track row.sizeLabel) {
+            <div
+              class="accordion-board__matrix"
+              [style.--accordion-matrix-cols]="matrixCols"
+            >
+              <span class="accordion-board__size">{{ row.sizeLabel }}</span>
+              @for (spec of row.specs; track specKey(spec)) {
+                <app-ds-accordion-demo [spec]="spec" />
+              }
+            </div>
+          }
+        </div>
+
+        <div class="accordion-board__locale">
+          <h3 class="accordion-board__locale-title">Disabled</h3>
+          <div class="accordion-board__row accordion-board__row--disabled">
+            @for (spec of section.disabled; track specKey(spec)) {
+              <app-ds-accordion-demo [spec]="spec" />
+            }
+          </div>
+        </div>
+      </section>
+    }
+  </app-studio-page>
+</div>

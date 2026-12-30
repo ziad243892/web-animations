@@ -1,3 +1,14 @@
 <app-studio-page>
-  <p class="studio-empty">This playground is empty. Ready to rebuild.</p>
+  <section class="mk-board">
+    <h2 class="mk-board__title">Choices</h2>
+    <p class="mk-board__copy">Toggles answer on press with Material state layers and a short settle.</p>
+    <div class="mk-board__stack">
+      <mat-slide-toggle [ngModel]="alerts()" (ngModelChange)="alerts.set($event)">Product alerts</mat-slide-toggle>
+      <mat-checkbox [ngModel]="digest()" (ngModelChange)="digest.set($event)">Weekly digest</mat-checkbox>
+      <mat-radio-group [ngModel]="density()" (ngModelChange)="density.set($event)" aria-label="Density">
+        <mat-radio-button value="comfortable">Comfortable</mat-radio-button>
+        <mat-radio-button value="compact">Compact</mat-radio-button>
+      </mat-radio-group>
+    </div>
+  </section>
 </app-studio-page>

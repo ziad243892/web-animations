@@ -120,8 +120,13 @@ export const routes: Routes = [
         loadComponent: () => import('./features/empty-state/empty-state').then((m) => m.EmptyState),
       },
       {
+        path: 'accordion',
+        loadComponent: () => import('./features/accordion/accordion').then((m) => m.Accordion),
+      },
+      {
         path: 'expansion',
-        loadComponent: () => import('./features/expansion/expansion').then((m) => m.Expansion),
+        redirectTo: 'accordion',
+        pathMatch: 'full',
       },
       {
         path: 'figure',

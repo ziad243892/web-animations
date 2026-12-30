@@ -51,6 +51,11 @@ export class Layout {
   }
 
   readonly navGroups = NAV_GROUPS;
+  readonly hiddenGroups = new Set(
+    NAV_GROUPS.filter((group) =>
+      group.items.every((item) => item.className?.split(' ').includes('d-none')),
+    ).map((group) => group.label),
+  );
 
   readonly isMobile = toSignal(
     this.breakpointObserver.observe('(max-width: 959px)').pipe(map((state) => state.matches)),

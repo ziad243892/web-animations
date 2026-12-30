@@ -46,16 +46,82 @@
   --ds-button-icon-size: 24px;
 }
 
-html[data-theme='dark'] {
+@mixin ds-button-dark-environment() {
   --ds-button-disabled-bg: #3f4654;
   --ds-button-disabled-fg: #9da4ae;
-  --ds-button-primary-outline-bg: color-mix(in srgb, var(--ds-button-primary) 16%, transparent);
-  --ds-button-secondary-outline-bg: color-mix(in srgb, var(--ds-button-secondary) 16%, transparent);
-  --ds-button-maplewood-outline-bg: color-mix(in srgb, var(--ds-button-maplewood) 16%, transparent);
-  --ds-button-default-outline-bg: color-mix(in srgb, var(--ds-button-default) 24%, transparent);
-  --ds-button-danger-outline-bg: color-mix(in srgb, var(--ds-button-danger) 16%, transparent);
-  --ds-button-accept-outline-bg: color-mix(in srgb, var(--ds-button-accept) 16%, transparent);
   --ds-button-on-light: #f3f4f6;
+  --ds-button-surface-ink: #e8eaed;
+
+  --ds-button-primary-outline-bg: color-mix(in srgb, var(--ds-button-primary) 18%, transparent);
+  --ds-button-secondary-outline-bg: color-mix(in srgb, var(--ds-button-secondary) 18%, transparent);
+  --ds-button-navy-outline-bg: color-mix(in srgb, var(--ds-button-navy) 22%, transparent);
+  --ds-button-red-brown-outline-bg: color-mix(in srgb, var(--ds-button-red-brown) 20%, transparent);
+  --ds-button-steel-blue-outline-bg: color-mix(in srgb, var(--ds-button-steel-blue) 20%, transparent);
+  --ds-button-muted-indigo-outline-bg: color-mix(in srgb, var(--ds-button-muted-indigo) 20%, transparent);
+  --ds-button-maplewood-outline-bg: color-mix(in srgb, var(--ds-button-maplewood) 18%, transparent);
+  --ds-button-mint-outline-bg: color-mix(in srgb, var(--ds-button-mint) 22%, transparent);
+  --ds-button-olive-outline-bg: color-mix(in srgb, var(--ds-button-olive) 20%, transparent);
+  --ds-button-caramel-outline-bg: color-mix(in srgb, var(--ds-button-caramel) 20%, transparent);
+  --ds-button-default-outline-bg: color-mix(in srgb, var(--ds-button-default) 24%, transparent);
+  --ds-button-danger-outline-bg: color-mix(in srgb, var(--ds-button-danger) 18%, transparent);
+  --ds-button-accept-outline-bg: color-mix(in srgb, var(--ds-button-accept) 18%, transparent);
+
+  .ds-button--primary {
+    --ds-btn-outline-fg: var(--ds-button-primary);
+  }
+
+  .ds-button--navy,
+  .ds-button--default {
+    --ds-btn-outline-fg: color-mix(in srgb, var(--ds-button-surface-ink) 82%, var(--ds-button-navy));
+  }
+
+  .ds-button--red-brown {
+    --ds-btn-outline-fg: color-mix(in srgb, var(--ds-button-surface-ink) 70%, var(--ds-button-red-brown));
+  }
+
+  .ds-button--steel-blue {
+    --ds-btn-outline-fg: color-mix(in srgb, var(--ds-button-surface-ink) 55%, var(--ds-button-steel-blue));
+  }
+
+  .ds-button--muted-indigo {
+    --ds-btn-outline-fg: color-mix(in srgb, var(--ds-button-surface-ink) 50%, var(--ds-button-muted-indigo));
+  }
+
+  .ds-button--secondary {
+    --ds-btn-outline-fg: color-mix(in srgb, var(--ds-button-surface-ink) 35%, var(--ds-button-secondary));
+  }
+
+  .ds-button--olive {
+    --ds-btn-outline-fg: color-mix(in srgb, var(--ds-button-surface-ink) 45%, var(--ds-button-olive));
+  }
+
+  .ds-button--mint {
+    --ds-btn-outline-fg: color-mix(in srgb, var(--ds-button-surface-ink) 40%, var(--ds-button-mint-fg));
+  }
+
+  .ds-button--maplewood {
+    --ds-btn-outline-fg: color-mix(in srgb, var(--ds-button-surface-ink) 25%, var(--ds-button-maplewood-fg));
+  }
+
+  .ds-button--danger {
+    --ds-btn-outline-fg: color-mix(in srgb, var(--ds-button-surface-ink) 35%, var(--ds-button-danger));
+  }
+
+  .ds-button--accept {
+    --ds-btn-outline-fg: color-mix(in srgb, var(--ds-button-surface-ink) 35%, var(--ds-button-accept));
+  }
+
+  .ds-button--caramel {
+    --ds-btn-outline-fg: color-mix(in srgb, var(--ds-button-surface-ink) 45%, var(--ds-button-caramel));
+  }
+}
+
+html[data-theme='dark'] {
+  @include ds-button-dark-environment();
+}
+
+.buttons-surface[data-surface-theme='dark'] {
+  @include ds-button-dark-environment();
 }
 
 @mixin apply-material-button-tokens() {
@@ -99,16 +165,60 @@ html[data-theme='dark'] {
   line-height: var(--ds-button-line-height);
   letter-spacing: 0;
 
-  .mat-icon {
+  .mdc-button__label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--ds-button-gap);
+    line-height: 1;
+  }
+
+  .ds-button__text {
+    display: inline-flex;
+    align-items: center;
+    line-height: var(--ds-button-line-height);
+  }
+
+  .mat-icon,
+  .mat-icon[iconPositionEnd] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
     width: var(--ds-button-icon-size);
     height: var(--ds-button-icon-size);
-    margin-inline: 0;
+    margin: 0;
     font-size: var(--ds-button-icon-size);
+    line-height: 1;
+    direction: ltr;
+    transition: transform var(--mk-duration-hover) var(--mk-ease-emphasized);
+  }
+
+  &:hover:not(:disabled) .mat-icon:first-of-type {
+    transform: translateX(-1px);
+  }
+
+  &:hover:not(:disabled) .mat-icon[iconPositionEnd] {
+    transform: translateX(1px);
   }
 
   &:focus-visible {
     outline: 2px solid currentColor;
     outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-button.mat-mdc-button-base {
+    .mat-icon,
+    .mat-icon[iconPositionEnd] {
+      transition: none;
+    }
+
+    &:hover:not(:disabled) .mat-icon:first-of-type,
+    &:hover:not(:disabled) .mat-icon[iconPositionEnd] {
+      transform: none;
+    }
   }
 }
 
@@ -152,83 +262,131 @@ html[data-theme='dark'] {
 }
 
 .ds-button--primary {
+  --ds-btn-outline-fg: var(--ds-button-primary);
   @include ds-button-tone(
     var(--ds-button-primary),
     var(--ds-button-on-filled),
     var(--ds-button-primary-outline-bg),
-    var(--ds-button-primary)
+    var(--ds-btn-outline-fg)
   );
 }
 
 .ds-button--navy {
-  @include ds-button-tone(var(--ds-button-navy), var(--ds-button-on-filled), var(--ds-button-navy-outline-bg), var(--ds-button-navy));
+  --ds-btn-outline-fg: var(--ds-button-navy);
+  @include ds-button-tone(
+    var(--ds-button-navy),
+    var(--ds-button-on-filled),
+    var(--ds-button-navy-outline-bg),
+    var(--ds-btn-outline-fg)
+  );
 }
 
 .ds-button--red-brown {
-  @include ds-button-tone(var(--ds-button-red-brown), var(--ds-button-on-filled), var(--ds-button-red-brown-outline-bg), var(--ds-button-red-brown));
+  --ds-btn-outline-fg: var(--ds-button-red-brown);
+  @include ds-button-tone(
+    var(--ds-button-red-brown),
+    var(--ds-button-on-filled),
+    var(--ds-button-red-brown-outline-bg),
+    var(--ds-btn-outline-fg)
+  );
 }
 
 .ds-button--steel-blue {
-  @include ds-button-tone(var(--ds-button-steel-blue), var(--ds-button-on-filled), var(--ds-button-steel-blue-outline-bg), var(--ds-button-steel-blue));
+  --ds-btn-outline-fg: var(--ds-button-steel-blue);
+  @include ds-button-tone(
+    var(--ds-button-steel-blue),
+    var(--ds-button-on-filled),
+    var(--ds-button-steel-blue-outline-bg),
+    var(--ds-btn-outline-fg)
+  );
 }
 
 .ds-button--muted-indigo {
-  @include ds-button-tone(var(--ds-button-muted-indigo), var(--ds-button-on-filled), var(--ds-button-muted-indigo-outline-bg), var(--ds-button-muted-indigo));
+  --ds-btn-outline-fg: var(--ds-button-muted-indigo);
+  @include ds-button-tone(
+    var(--ds-button-muted-indigo),
+    var(--ds-button-on-filled),
+    var(--ds-button-muted-indigo-outline-bg),
+    var(--ds-btn-outline-fg)
+  );
 }
 
 .ds-button--secondary {
+  --ds-btn-outline-fg: var(--ds-button-secondary);
   @include ds-button-tone(
     var(--ds-button-secondary),
     var(--ds-button-on-filled),
     var(--ds-button-secondary-outline-bg),
-    var(--ds-button-secondary)
+    var(--ds-btn-outline-fg)
   );
 }
 
 .ds-button--maplewood {
+  --ds-btn-outline-fg: var(--ds-button-maplewood-fg);
   @include ds-button-tone(
     var(--ds-button-maplewood),
     var(--ds-button-on-light),
     var(--ds-button-maplewood-outline-bg),
-    var(--ds-button-maplewood-fg)
+    var(--ds-btn-outline-fg)
   );
 }
 
 .ds-button--mint {
-  @include ds-button-tone(var(--ds-button-mint), var(--ds-button-mint-fg), var(--ds-button-mint-outline-bg), var(--ds-button-mint-fg));
+  --ds-btn-outline-fg: var(--ds-button-mint-fg);
+  @include ds-button-tone(
+    var(--ds-button-mint),
+    var(--ds-button-mint-fg),
+    var(--ds-button-mint-outline-bg),
+    var(--ds-btn-outline-fg)
+  );
 }
 
 .ds-button--olive {
-  @include ds-button-tone(var(--ds-button-olive), var(--ds-button-on-filled), var(--ds-button-olive-outline-bg), var(--ds-button-olive));
+  --ds-btn-outline-fg: var(--ds-button-olive);
+  @include ds-button-tone(
+    var(--ds-button-olive),
+    var(--ds-button-on-filled),
+    var(--ds-button-olive-outline-bg),
+    var(--ds-btn-outline-fg)
+  );
 }
 
 .ds-button--caramel {
-  @include ds-button-tone(var(--ds-button-caramel), var(--ds-button-on-filled), var(--ds-button-caramel-outline-bg), var(--ds-button-caramel));
+  --ds-btn-outline-fg: var(--ds-button-caramel);
+  @include ds-button-tone(
+    var(--ds-button-caramel),
+    var(--ds-button-on-filled),
+    var(--ds-button-caramel-outline-bg),
+    var(--ds-btn-outline-fg)
+  );
 }
 
 .ds-button--default {
+  --ds-btn-outline-fg: var(--ds-button-default);
   @include ds-button-tone(
     var(--ds-button-default),
     var(--ds-button-on-filled),
     var(--ds-button-default-outline-bg),
-    var(--ds-button-default)
+    var(--ds-btn-outline-fg)
   );
 }
 
 .ds-button--danger {
+  --ds-btn-outline-fg: var(--ds-button-danger);
   @include ds-button-tone(
     var(--ds-button-danger),
     var(--ds-button-on-filled),
     var(--ds-button-danger-outline-bg),
-    var(--ds-button-danger)
+    var(--ds-btn-outline-fg)
   );
 }
 
 .ds-button--accept {
+  --ds-btn-outline-fg: var(--ds-button-accept);
   @include ds-button-tone(
     var(--ds-button-accept),
     var(--ds-button-on-filled),
     var(--ds-button-accept-outline-bg),
-    var(--ds-button-accept)
+    var(--ds-btn-outline-fg)
   );
 }

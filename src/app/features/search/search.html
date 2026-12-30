@@ -1,3 +1,20 @@
 <app-studio-page>
-  <p class="studio-empty">This playground is empty. Ready to rebuild.</p>
+  <section class="mk-board">
+    <h2 class="mk-board__title">Find a flow</h2>
+    <p class="mk-board__copy">The field lights up on focus, then results stay one click away.</p>
+    <mat-form-field appearance="outline" class="search-field">
+      <mat-label>Search playgrounds</mat-label>
+      <mat-icon matPrefix aria-hidden="true">search</mat-icon>
+      <input matInput [ngModel]="query()" (ngModelChange)="query.set($event)" />
+    </mat-form-field>
+    <ul class="search-results">
+      @for (item of results(); track item.path) {
+        <li class="search-results__item">
+          <a [routerLink]="item.path">{{ item.label }}</a>
+        </li>
+      } @empty {
+        <li class="search-results__item">No matching playground.</li>
+      }
+    </ul>
+  </section>
 </app-studio-page>

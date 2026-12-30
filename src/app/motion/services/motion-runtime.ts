@@ -13,6 +13,8 @@ const PRESSABLE_SELECTOR = [
   '[role="menuitem"]',
   '[role="option"]',
   'label:has(input[type="file"])',
+  '.mk-upload',
+  '.dropzone-preview',
 ].join(',');
 
 @Injectable({ providedIn: 'root' })
@@ -28,6 +30,7 @@ export class MotionRuntime {
     this.started = true;
     this.stamp(this.document);
     this.bindPress();
+    this.bindDropzones();
     this.observer = new MutationObserver(() => this.stamp(this.document));
     this.observer.observe(this.document.documentElement, {
       childList: true,
@@ -49,7 +52,7 @@ export class MotionRuntime {
       }
     }
 
-    const dropzones = root.querySelectorAll('.dropzone-preview');
+    const dropzones = root.querySelectorAll('.dropzone-preview, .mk-upload');
     for (const dropzone of dropzones) {
       if (dropzone instanceof HTMLElement) {
         dropzone.dataset['mkFeedback'] = 'upload';
@@ -86,5 +89,28 @@ export class MotionRuntime {
     this.document.addEventListener('pointerup', release, true);
     this.document.addEventListener('pointercancel', release, true);
     view.addEventListener('blur', release);
+  }
+
+  private bindDropzones(): void {
+    const hot = (event: Event, active: boolean) => {
+      const target = event.target;
+      if (!(target instanceof Element)) {
+        return;
+      }
+      const zone = target.closest('.dropzone-preview, .mk-upload');
+      if (zone instanceof HTMLElement) {
+        zone.classList.toggle('mk-interactive--hot', active);
+      }
+    };
+
+    this.document.addEventListener('dragenter', (event) => hot(event, true), true);
+    this.document.addEventListener('dragover', (event) => {
+      hot(event, true);
+      if (event.target instanceof Element && event.target.closest('.dropzone-preview, .mk-upload')) {
+        event.preventDefault();
+      }
+    }, true);
+    this.document.addEventListener('dragleave', (event) => hot(event, false), true);
+    this.document.addEventListener('drop', (event) => hot(event, false), true);
   }
 }

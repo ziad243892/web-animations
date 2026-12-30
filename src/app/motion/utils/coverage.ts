@@ -155,9 +155,6 @@ function hasMaterialRipple(element: Element): boolean {
 }
 
 export function isCoveredInteractive(element: HTMLElement, reducedMotion = false): { covered: boolean; reason: string } {
-  if (element.dataset['mkFeedback']) {
-    return { covered: true, reason: `Library feedback: ${element.dataset['mkFeedback']}` };
-  }
   if (hasMaterialRipple(element)) {
     return { covered: true, reason: 'Material ripple or state layer' };
   }
@@ -170,9 +167,6 @@ export function isCoveredInteractive(element: HTMLElement, reducedMotion = false
   );
   if (host instanceof HTMLElement && host !== element && readTransition(host, reducedMotion)) {
     return { covered: true, reason: 'Host surface transition' };
-  }
-  if (host instanceof HTMLElement && host.dataset['mkFeedback']) {
-    return { covered: true, reason: `Host feedback: ${host.dataset['mkFeedback']}` };
   }
 
   return { covered: false, reason: 'No visual response in the 100–350ms window' };

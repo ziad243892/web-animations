@@ -1,3 +1,14 @@
 <app-studio-page>
-  <p class="studio-empty">This playground is empty. Ready to rebuild.</p>
+  <section class="mk-board">
+    <h2 class="mk-board__title">Single choice</h2>
+    <p class="mk-board__copy">The field opens on press, and each option answers with a state layer.</p>
+    <mat-form-field appearance="outline" class="select-field">
+      <mat-label>Accent</mat-label>
+      <mat-select [ngModel]="value()" (ngModelChange)="value.set($event)">
+        <mat-option value="teal">Teal</mat-option>
+        <mat-option value="navy">Navy</mat-option>
+        <mat-option value="danger">Danger</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </section>
 </app-studio-page>

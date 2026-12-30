@@ -1,6 +1,20 @@
-.studio-empty {
+.search-field {
+  width: min(100%, 28rem);
+}
+
+.search-results {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
   margin: 0;
-  color: var(--mat-sys-on-surface-variant);
-  font-size: 0.95rem;
-  line-height: 1.5;
+  padding: 0;
+  list-style: none;
+
+  &__item {
+    color: var(--mat-sys-on-surface-variant);
+  }
+
+  a {
+    color: var(--mat-sys-primary);
+  }
 }

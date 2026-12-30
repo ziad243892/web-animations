@@ -1,3 +1,16 @@
 <app-studio-page>
-  <p class="studio-empty">This playground is empty. Ready to rebuild.</p>
+  <section class="mk-board">
+    <h2 class="mk-board__title">Text entry</h2>
+    <p class="mk-board__copy">Focus draws a ring in 140ms so the active field is obvious.</p>
+    <div class="mk-board__stack">
+      <mat-form-field appearance="outline">
+        <mat-label>Full name</mat-label>
+        <input matInput [ngModel]="name()" (ngModelChange)="name.set($event)" />
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Note</mat-label>
+        <textarea matInput rows="3" [ngModel]="note()" (ngModelChange)="note.set($event)"></textarea>
+      </mat-form-field>
+    </div>
+  </section>
 </app-studio-page>

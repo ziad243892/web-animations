@@ -1,153 +1,81 @@
-<app-studio-page>
-  <section class="buttons-board">
-    <header class="buttons-board__header">
-      <h2 class="buttons-board__title">Primary</h2>
-      <p class="buttons-board__copy">Filled, outlined, and text actions from Button-Primary. Large is 40px, medium 32px, small 24px.</p>
-    </header>
+<div
+  class="buttons-surface"
+  [attr.data-surface-theme]="surfaceTheme()"
+>
+  <div class="buttons-surface__toolbar">
+    <p class="buttons-surface__toolbar-copy">
+      Preview the button matrix on a dedicated light or dark surface without changing the app theme.
+    </p>
+    <button
+      mat-stroked-button
+      type="button"
+      class="buttons-surface__toggle"
+      (click)="toggleSurfaceTheme()"
+      [attr.aria-pressed]="surfaceDark()"
+      [attr.aria-label]="surfaceDark() ? 'Switch buttons preview to light surface' : 'Switch buttons preview to dark surface'"
+    >
+      <mat-icon aria-hidden="true">{{ surfaceDark() ? 'light_mode' : 'dark_mode' }}</mat-icon>
+      {{ surfaceDark() ? 'Light surface' : 'Dark surface' }}
+    </button>
+  </div>
 
-    <div class="buttons-board__row">
-      <button mat-flat-button type="button" class="ds-button ds-button--primary">
-        <mat-icon aria-hidden="true">keyboard_double_arrow_left</mat-icon>
-        Button
-        <mat-icon iconPositionEnd aria-hidden="true">keyboard_double_arrow_right</mat-icon>
-      </button>
-      <button mat-stroked-button type="button" class="ds-button ds-button--primary">
-        <mat-icon aria-hidden="true">keyboard_double_arrow_left</mat-icon>
-        Button
-        <mat-icon iconPositionEnd aria-hidden="true">keyboard_double_arrow_right</mat-icon>
-      </button>
-      <button mat-button type="button" class="ds-button ds-button--primary">
-        <mat-icon aria-hidden="true">keyboard_double_arrow_left</mat-icon>
-        Button
-        <mat-icon iconPositionEnd aria-hidden="true">keyboard_double_arrow_right</mat-icon>
-      </button>
-      <button mat-flat-button type="button" class="ds-button ds-button--primary" disabled>
-        <mat-icon aria-hidden="true">keyboard_double_arrow_left</mat-icon>
-        Button
-        <mat-icon iconPositionEnd aria-hidden="true">keyboard_double_arrow_right</mat-icon>
-      </button>
-    </div>
+  <app-studio-page>
+    @for (section of sections; track section.id) {
+      <section class="buttons-board">
+        <header class="buttons-board__header">
+          <h2 class="buttons-board__title">{{ section.title }}</h2>
+          <p class="buttons-board__copy">{{ section.copy }}</p>
+        </header>
 
-    <div class="buttons-board__row">
-      <button mat-flat-button type="button" class="ds-button ds-button--primary">Button</button>
-      <button mat-flat-button type="button" class="ds-button ds-button--primary ds-button--md">Button</button>
-      <button mat-flat-button type="button" class="ds-button ds-button--primary ds-button--sm">Button</button>
-    </div>
+        <div class="buttons-board__locale">
+          <h3 class="buttons-board__locale-title">English (LTR)</h3>
+          @for (group of section.ltr; track group.styleLabel) {
+            <div class="buttons-board__style">
+              <h4 class="buttons-board__style-title">{{ group.styleLabel }}</h4>
+              @for (row of group.rows; track row.sizeLabel) {
+                <div
+                  class="buttons-board__matrix"
+                  [style.--buttons-matrix-cols]="section.toneCount"
+                >
+                  <span class="buttons-board__size">{{ row.sizeLabel }}</span>
+                  @for (spec of row.specs; track specKey(spec)) {
+                    <app-ds-button-demo [spec]="spec" />
+                  }
+                </div>
+              }
+            </div>
+          }
+        </div>
 
-    <div class="buttons-board__row">
-      <button mat-flat-button type="button" class="ds-button ds-button--primary">Button</button>
-      <button mat-flat-button type="button" class="ds-button ds-button--red-brown">Button</button>
-      <button mat-flat-button type="button" class="ds-button ds-button--navy">Button</button>
-      <button mat-flat-button type="button" class="ds-button ds-button--steel-blue">Button</button>
-      <button mat-flat-button type="button" class="ds-button ds-button--muted-indigo">Button</button>
-    </div>
+        <div class="buttons-board__locale">
+          <h3 class="buttons-board__locale-title">Arabic (RTL)</h3>
+          @for (group of section.rtl; track group.styleLabel) {
+            <div class="buttons-board__style">
+              <h4 class="buttons-board__style-title">{{ group.styleLabel }}</h4>
+              @for (row of group.rows; track row.sizeLabel) {
+                <div
+                  class="buttons-board__matrix"
+                  [style.--buttons-matrix-cols]="section.toneCount"
+                >
+                  <span class="buttons-board__size">{{ row.sizeLabel }}</span>
+                  @for (spec of row.specs; track specKey(spec)) {
+                    <app-ds-button-demo [spec]="spec" />
+                  }
+                </div>
+              }
+            </div>
+          }
+        </div>
 
-    <div class="buttons-board__row">
-      <button mat-flat-button type="button" class="ds-button ds-button--primary" dir="rtl">
-        <mat-icon aria-hidden="true">keyboard_double_arrow_right</mat-icon>
-        إجراء
-        <mat-icon iconPositionEnd aria-hidden="true">keyboard_double_arrow_left</mat-icon>
-      </button>
-      <button mat-stroked-button type="button" class="ds-button ds-button--primary" dir="rtl">
-        <mat-icon aria-hidden="true">keyboard_double_arrow_right</mat-icon>
-        إجراء
-        <mat-icon iconPositionEnd aria-hidden="true">keyboard_double_arrow_left</mat-icon>
-      </button>
-    </div>
-  </section>
-
-  <section class="buttons-board">
-    <header class="buttons-board__header">
-      <h2 class="buttons-board__title">Secondary</h2>
-      <p class="buttons-board__copy">Button-Secondary uses the same sizes with the secondary palette.</p>
-    </header>
-
-    <div class="buttons-board__row">
-      <button mat-flat-button type="button" class="ds-button ds-button--secondary">
-        <mat-icon aria-hidden="true">keyboard_double_arrow_left</mat-icon>
-        Button
-        <mat-icon iconPositionEnd aria-hidden="true">keyboard_double_arrow_right</mat-icon>
-      </button>
-      <button mat-stroked-button type="button" class="ds-button ds-button--secondary">
-        <mat-icon aria-hidden="true">keyboard_double_arrow_left</mat-icon>
-        Button
-        <mat-icon iconPositionEnd aria-hidden="true">keyboard_double_arrow_right</mat-icon>
-      </button>
-      <button mat-button type="button" class="ds-button ds-button--secondary">
-        <mat-icon aria-hidden="true">keyboard_double_arrow_left</mat-icon>
-        Button
-        <mat-icon iconPositionEnd aria-hidden="true">keyboard_double_arrow_right</mat-icon>
-      </button>
-      <button mat-flat-button type="button" class="ds-button ds-button--secondary" disabled>
-        <mat-icon aria-hidden="true">keyboard_double_arrow_left</mat-icon>
-        Button
-        <mat-icon iconPositionEnd aria-hidden="true">keyboard_double_arrow_right</mat-icon>
-      </button>
-    </div>
-
-    <div class="buttons-board__row">
-      <button mat-flat-button type="button" class="ds-button ds-button--secondary">Button</button>
-      <button mat-flat-button type="button" class="ds-button ds-button--secondary ds-button--md">Button</button>
-      <button mat-flat-button type="button" class="ds-button ds-button--secondary ds-button--sm">Button</button>
-    </div>
-
-    <div class="buttons-board__row">
-      <button mat-flat-button type="button" class="ds-button ds-button--secondary">Button</button>
-      <button mat-flat-button type="button" class="ds-button ds-button--olive">Button</button>
-      <button mat-flat-button type="button" class="ds-button ds-button--caramel">Button</button>
-      <button mat-flat-button type="button" class="ds-button ds-button--mint">Button</button>
-      <button mat-flat-button type="button" class="ds-button ds-button--maplewood">Button</button>
-    </div>
-  </section>
-
-  <section class="buttons-board">
-    <header class="buttons-board__header">
-      <h2 class="buttons-board__title">Default</h2>
-      <p class="buttons-board__copy">Button-Default covers Default, Danger, and Accept.</p>
-    </header>
-
-    <div class="buttons-board__row">
-      <button mat-flat-button type="button" class="ds-button ds-button--default">
-        <mat-icon aria-hidden="true">keyboard_double_arrow_left</mat-icon>
-        Button
-        <mat-icon iconPositionEnd aria-hidden="true">keyboard_double_arrow_right</mat-icon>
-      </button>
-      <button mat-stroked-button type="button" class="ds-button ds-button--default">
-        <mat-icon aria-hidden="true">keyboard_double_arrow_left</mat-icon>
-        Button
-        <mat-icon iconPositionEnd aria-hidden="true">keyboard_double_arrow_right</mat-icon>
-      </button>
-      <button mat-button type="button" class="ds-button ds-button--default">
-        <mat-icon aria-hidden="true">keyboard_double_arrow_left</mat-icon>
-        Button
-        <mat-icon iconPositionEnd aria-hidden="true">keyboard_double_arrow_right</mat-icon>
-      </button>
-      <button mat-flat-button type="button" class="ds-button ds-button--default" disabled>
-        <mat-icon aria-hidden="true">keyboard_double_arrow_left</mat-icon>
-        Button
-        <mat-icon iconPositionEnd aria-hidden="true">keyboard_double_arrow_right</mat-icon>
-      </button>
-    </div>
-
-    <div class="buttons-board__row">
-      <button mat-flat-button type="button" class="ds-button ds-button--danger">
-        <mat-icon aria-hidden="true">keyboard_double_arrow_left</mat-icon>
-        Button
-        <mat-icon iconPositionEnd aria-hidden="true">keyboard_double_arrow_right</mat-icon>
-      </button>
-      <button mat-stroked-button type="button" class="ds-button ds-button--danger">Button</button>
-      <button mat-flat-button type="button" class="ds-button ds-button--accept">
-        <mat-icon aria-hidden="true">keyboard_double_arrow_left</mat-icon>
-        Button
-        <mat-icon iconPositionEnd aria-hidden="true">keyboard_double_arrow_right</mat-icon>
-      </button>
-      <button mat-stroked-button type="button" class="ds-button ds-button--accept">Button</button>
-    </div>
-
-    <div class="buttons-board__row">
-      <button mat-flat-button type="button" class="ds-button ds-button--default">Button</button>
-      <button mat-flat-button type="button" class="ds-button ds-button--default ds-button--md">Button</button>
-      <button mat-flat-button type="button" class="ds-button ds-button--default ds-button--sm">Button</button>
-    </div>
-  </section>
-</app-studio-page>
+        <div class="buttons-board__locale">
+          <h3 class="buttons-board__locale-title">Disabled</h3>
+          <div class="buttons-board__row buttons-board__row--disabled">
+            @for (spec of section.disabled; track specKey(spec)) {
+              <app-ds-button-demo [spec]="spec" />
+            }
+          </div>
+        </div>
+      </section>
+    }
+  </app-studio-page>
+</div>

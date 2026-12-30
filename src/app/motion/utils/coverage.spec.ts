@@ -12,7 +12,7 @@ describe('motion coverage', () => {
     expect(hasTimedVisualTransition('opacity', '400ms')).toBe(false);
   });
 
-  it('counts stamped interactive elements as covered', () => {
+  it('counts timed visual feedback instead of a stamp alone', () => {
     const root = document.createElement('div');
     root.innerHTML = `
       <button type="button" data-mk-feedback="button">Save</button>
@@ -21,9 +21,15 @@ describe('motion coverage', () => {
     `;
     document.body.appendChild(root);
 
+    const link = root.querySelector('a');
+    if (link instanceof HTMLElement) {
+      link.style.transition = 'color 160ms, text-decoration-thickness 160ms';
+    }
+
     const report = auditCoverage(root, '/demo');
     expect(report.total).toBe(3);
-    expect(report.covered).toBeGreaterThanOrEqual(1);
+    expect(report.items.find((item) => item.label.startsWith('a:'))?.covered).toBe(true);
+    expect(report.items.find((item) => item.label.startsWith('button:'))?.covered).toBe(false);
     expect(report.items.some((item) => item.kind === 'upload')).toBe(true);
 
     root.remove();

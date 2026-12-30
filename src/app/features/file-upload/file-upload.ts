@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { StudioPage } from '../../shared/studio-page/studio-page';
 
 @Component({
@@ -8,4 +8,14 @@ import { StudioPage } from '../../shared/studio-page/studio-page';
   styleUrl: './file-upload.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class FileUpload {}
+export class FileUpload {
+  readonly fileName = signal('');
+
+  onFile(event: Event): void {
+    const input = event.target;
+    if (!(input instanceof HTMLInputElement)) {
+      return;
+    }
+    this.fileName.set(input.files?.[0]?.name ?? '');
+  }
+}

@@ -7,6 +7,7 @@ export interface NavItem {
   kicker: string;
   lede: string;
   kind: NavKind;
+  className?: string;
 }
 
 export interface NavGroup {

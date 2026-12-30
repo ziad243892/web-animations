@@ -1,0 +1,246 @@
+@use '@angular/material' as mat;
+
+:root {
+  --ds-accordion-border: #d2d6db;
+  --ds-accordion-bg: #ffffff;
+  --ds-accordion-title: #161616;
+  --ds-accordion-body: #384250;
+  --ds-accordion-disabled-title: #9da4ae;
+  --ds-accordion-disabled-body: #9da4ae;
+  --ds-accordion-header-gap: 8px;
+  --ds-accordion-header-px: 16px;
+  --ds-accordion-header-py: 12px;
+  --ds-accordion-body-padding: 6px;
+  --ds-accordion-body-gap: 16px;
+  --ds-accordion-icon-size: 24px;
+  --ds-accordion-title-size: 16px;
+  --ds-accordion-title-line-height: 24px;
+  --ds-accordion-title-weight: 500;
+  --ds-accordion-body-weight: 400;
+  --ds-accordion-panel-width: 350px;
+  --ds-accordion-motion-duration: var(--mk-duration-state);
+  --ds-accordion-motion-ease: var(--mk-ease-emphasized);
+}
+
+@mixin ds-accordion-dark-environment() {
+  --ds-accordion-border: #2a3140;
+  --ds-accordion-bg: #12161f;
+  --ds-accordion-title: #e8eaed;
+  --ds-accordion-body: #9aa3b2;
+  --ds-accordion-disabled-title: #6b7280;
+  --ds-accordion-disabled-body: #6b7280;
+}
+
+html[data-theme='dark'] {
+  @include ds-accordion-dark-environment();
+}
+
+.accordion-surface[data-surface-theme='dark'] {
+  @include ds-accordion-dark-environment();
+}
+
+@mixin apply-material-accordion-tokens() {
+  @include mat.expansion-overrides(
+    (
+      container-shape: 0,
+      header-collapsed-state-height: auto,
+      header-expanded-state-height: auto,
+      container-background-color: var(--ds-accordion-bg),
+      container-text-color: var(--ds-accordion-body),
+      header-text-color: var(--ds-accordion-title),
+      header-description-color: var(--ds-accordion-body),
+      header-indicator-color: var(--ds-accordion-title),
+      header-hover-state-layer-color: color-mix(in srgb, var(--ds-accordion-title) 6%, transparent),
+      header-focus-state-layer-color: color-mix(in srgb, var(--ds-accordion-title) 10%, transparent),
+      header-disabled-state-text-color: var(--ds-accordion-disabled-title),
+    )
+  );
+}
+
+.ds-accordion-group {
+  display: block;
+  width: 100%;
+}
+
+.ds-accordion-group--stack {
+  .ds-accordion.mat-expansion-panel + .ds-accordion.mat-expansion-panel {
+    border-top: 0;
+  }
+}
+
+.ds-accordion.mat-expansion-panel {
+  width: 100%;
+  max-width: var(--ds-accordion-panel-width);
+  margin: 0;
+  border: 1px solid var(--ds-accordion-border);
+  border-radius: 0;
+  background-color: var(--ds-accordion-bg);
+  box-shadow: none !important;
+  color: var(--ds-accordion-title);
+
+  &.mat-expanded {
+    box-shadow: none !important;
+  }
+
+  &.mat-expansion-panel-spacing {
+    margin: 0;
+  }
+
+  &.ds-accordion--lg {
+    --ds-accordion-header-py: 16px;
+  }
+
+  &.ds-accordion--sm {
+    --ds-accordion-header-py: 8px;
+  }
+
+  .mat-expansion-panel-header {
+    min-height: 0;
+    height: auto;
+    padding: var(--ds-accordion-header-py) var(--ds-accordion-header-px);
+    background: var(--ds-accordion-bg);
+    border-top: 1px solid var(--ds-accordion-border);
+    font-family: inherit;
+    transition:
+      background-color var(--mk-duration-hover) var(--mk-ease-standard),
+      transform var(--mk-duration-press) var(--mk-ease-emphasized);
+
+    &:hover:not([aria-disabled='true']) {
+      background: var(--ds-accordion-bg);
+    }
+
+    &:active:not([aria-disabled='true']) {
+      transform: scale(0.997);
+    }
+
+    &.mat-expanded {
+      height: auto;
+    }
+
+    .mat-content {
+      display: flex;
+      align-items: center;
+      gap: var(--ds-accordion-header-gap);
+      margin: 0;
+      overflow: visible;
+    }
+
+    .mat-expansion-panel-header-title,
+    .mat-expansion-panel-header-description {
+      margin: 0;
+    }
+
+    .mat-panel-title.ds-accordion__title {
+      display: flex;
+      flex-grow: 1;
+      align-items: center;
+      margin: 0;
+      min-width: 0;
+    }
+
+    .mat-expansion-indicator {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: var(--ds-accordion-icon-size);
+      height: var(--ds-accordion-icon-size);
+      transition: transform var(--ds-accordion-motion-duration) var(--ds-accordion-motion-ease);
+
+      &::after {
+        padding: 5px;
+        color: var(--ds-accordion-title);
+        border-width: 0 2px 2px 0;
+      }
+    }
+
+    &.mat-expanded .mat-expansion-indicator {
+      transform: rotate(180deg);
+    }
+  }
+
+  .mat-expansion-panel-body {
+    padding: var(--ds-accordion-body-padding);
+    background: var(--ds-accordion-bg);
+    border-top: 1px solid var(--ds-accordion-border);
+  }
+
+  &.mat-expansion-panel-animations-enabled .mat-expansion-panel-body-wrapper {
+    transition-duration: var(--ds-accordion-motion-duration);
+    transition-timing-function: var(--ds-accordion-motion-ease);
+  }
+
+  &.mat-expanded .ds-accordion__body {
+    animation: ds-accordion-body-reveal var(--mk-duration-enter) var(--mk-ease-emphasized) both;
+  }
+
+  &.mat-expansion-panel-disabled {
+    .ds-accordion__title,
+    .ds-accordion__body,
+    .mat-expansion-indicator::after {
+      color: var(--ds-accordion-disabled-title);
+      border-color: var(--ds-accordion-disabled-title);
+    }
+  }
+}
+
+@keyframes ds-accordion-body-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ds-accordion__title {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: var(--ds-accordion-title);
+  font-size: var(--ds-accordion-title-size);
+  font-weight: var(--ds-accordion-title-weight);
+  line-height: var(--ds-accordion-title-line-height);
+  word-break: break-word;
+}
+
+.ds-accordion__body {
+  margin: 0;
+  color: var(--ds-accordion-body);
+  font-size: var(--ds-accordion-title-size);
+  font-weight: var(--ds-accordion-body-weight);
+  line-height: var(--ds-accordion-title-line-height);
+  word-break: break-word;
+}
+
+.ds-accordion-demo {
+  .mat-accordion {
+    display: block;
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-accordion.mat-expansion-panel {
+    .mat-expansion-panel-header {
+      transition: none;
+
+      &:active:not([aria-disabled='true']) {
+        transform: none;
+      }
+
+      .mat-expansion-indicator {
+        transition: none;
+      }
+    }
+
+    &.mat-expansion-panel-animations-enabled .mat-expansion-panel-body-wrapper {
+      transition-duration: 1ms;
+    }
+
+    &.mat-expanded .ds-accordion__body {
+      animation: none;
+    }
+  }
+}

@@ -1,3 +1,19 @@
 <app-studio-page>
-  <p class="studio-empty">This playground is empty. Ready to rebuild.</p>
+  <section class="mk-board">
+    <h2 class="mk-board__title">Drop files here</h2>
+    <p class="mk-board__copy">Drag-over tints the zone, and a drop confirms the file without waiting.</p>
+    <label
+      class="dropzone-preview"
+      tabindex="0"
+      (dragover)="onDragOver($event)"
+      (drop)="onDrop($event)"
+    >
+      <input class="mk-upload__input" type="file" (change)="onFile($event)" />
+      <span class="mk-upload__title">Drop a file or browse</span>
+      <span class="mk-upload__hint">The border answers as soon as a file enters.</span>
+    </label>
+    @if (fileName()) {
+      <p class="mk-board__status mk-interactive--success">Received: {{ fileName() }}</p>
+    }
+  </section>
 </app-studio-page>

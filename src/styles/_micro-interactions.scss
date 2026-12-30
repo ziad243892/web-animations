@@ -1,29 +1,45 @@
 $mk-pressable: 'button, a[href], summary, [role="button"], [role="link"], [role="tab"], [role="menuitem"], [role="option"], [role="radio"], [role="switch"], [role="checkbox"], .mk-interactive--press';
+$mk-lift: 'button:not(.mat-mdc-list-item), a[href]:not(.mat-mdc-list-item):not(.app-shell__skip):not(.overview-card), summary, [role="button"], .mk-interactive--press';
 $mk-field: 'input:not([type="hidden"]):not([type="file"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]), textarea, select, [contenteditable="true"]';
+$mk-link: 'a[href]:not(.mat-mdc-list-item):not(.app-shell__skip):not(.overview-card):not(.app-shell-coverage):not(.mk-upload)';
 
 :where(#{$mk-pressable}) {
   transition:
-    transform var(--mk-duration-press) var(--mk-ease-standard),
+    transform var(--mk-duration-press) var(--mk-ease-emphasized),
     background-color var(--mk-duration-hover) var(--mk-ease-standard),
     color var(--mk-duration-hover) var(--mk-ease-standard),
     border-color var(--mk-duration-hover) var(--mk-ease-standard),
-    box-shadow var(--mk-duration-focus) var(--mk-ease-standard),
+    box-shadow var(--mk-duration-hover) var(--mk-ease-standard),
     opacity var(--mk-duration-state) var(--mk-ease-standard),
-    filter var(--mk-duration-hover) var(--mk-ease-standard);
+    text-decoration-thickness var(--mk-duration-hover) var(--mk-ease-standard),
+    text-underline-offset var(--mk-duration-hover) var(--mk-ease-standard);
 }
 
-:where(#{$mk-pressable}):hover:not(:disabled):not([aria-disabled='true']) {
-  filter: brightness(1.04);
+:where(#{$mk-lift}):hover:not(:disabled):not([aria-disabled='true']) {
+  transform: translateY(var(--mk-hover-lift));
+  box-shadow: var(--mk-hover-shadow);
 }
 
 :where(#{$mk-pressable}):active:not(:disabled):not([aria-disabled='true']),
 :where(#{$mk-pressable}).mk-interactive--pressed {
-  transform: scale(var(--mk-press-scale));
+  transform: translateY(0) scale(var(--mk-press-scale));
+  box-shadow: none;
 }
 
 :where(#{$mk-pressable}):focus-visible {
   outline: 2px solid var(--mat-sys-primary);
   outline-offset: 2px;
+}
+
+:where(#{$mk-link}) {
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+
+:where(#{$mk-link}):hover,
+:where(#{$mk-link}):focus-visible {
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.28em;
 }
 
 :where(#{$mk-field}),
@@ -47,28 +63,44 @@ $mk-field: 'input:not([type="hidden"]):not([type="file"]):not([type="checkbox"])
 }
 
 :where(input[type='file']) {
-  transition: opacity var(--mk-duration-hover) var(--mk-ease-standard);
-}
-
-:where(label:has(input[type='file'])) {
   transition:
-    transform var(--mk-duration-press) var(--mk-ease-standard),
-    filter var(--mk-duration-hover) var(--mk-ease-standard);
+    opacity var(--mk-duration-hover) var(--mk-ease-standard),
+    box-shadow var(--mk-duration-focus) var(--mk-ease-standard);
 }
 
-:where(label:has(input[type='file'])):hover {
-  filter: brightness(1.04);
+:where(label:has(input[type='file'])),
+.mk-upload,
+.dropzone-preview {
+  transition:
+    transform var(--mk-duration-press) var(--mk-ease-emphasized),
+    border-color var(--mk-duration-hover) var(--mk-ease-standard),
+    background-color var(--mk-duration-hover) var(--mk-ease-standard),
+    box-shadow var(--mk-duration-hover) var(--mk-ease-standard);
+}
+
+:where(label:has(input[type='file'])):hover,
+.mk-upload:hover,
+.dropzone-preview:hover {
+  border-color: var(--mat-sys-primary);
+  box-shadow: var(--mk-hover-shadow);
 }
 
 :where(label:has(input[type='file']:active)),
-:where(label:has(input[type='file'])).mk-interactive--pressed {
+:where(label:has(input[type='file'])).mk-interactive--pressed,
+.dropzone-preview.mk-interactive--pressed {
   transform: scale(var(--mk-press-scale));
 }
 
-:where(label:has(input[type='file']:focus-visible)) {
+:where(label:has(input[type='file']:focus-visible)),
+.dropzone-preview:focus-visible {
   outline: 2px solid var(--mat-sys-primary);
   outline-offset: 3px;
-  border-radius: 999px;
+}
+
+.dropzone-preview.mk-interactive--hot {
+  border-color: var(--mat-sys-primary);
+  background-color: color-mix(in srgb, var(--mat-sys-primary) 10%, var(--mat-sys-surface));
+  transform: scale(1.01);
 }
 
 .mk-interactive--busy {
@@ -91,17 +123,20 @@ $mk-field: 'input:not([type="hidden"]):not([type="file"]):not([type="checkbox"])
 .mat-mdc-chip,
 .mat-mdc-tab,
 .mat-mdc-list-item,
-.mat-mdc-unelevated-button,
-.mat-mdc-outlined-button,
-.mat-mdc-button,
-.mat-mdc-icon-button,
-.mat-mdc-fab,
-.mat-mdc-mini-fab,
-.mat-mdc-extended-fab {
+.mat-mdc-select,
+.mat-mdc-select-trigger,
+.mat-mdc-button-base.mat-mdc-unelevated-button,
+.mat-mdc-button-base.mat-mdc-outlined-button,
+.mat-mdc-button-base.mat-mdc-button,
+.mat-mdc-button-base.mat-mdc-icon-button,
+.mat-mdc-button-base.mat-mdc-fab,
+.mat-mdc-button-base.mat-mdc-mini-fab,
+.mat-mdc-button-base.mat-mdc-extended-fab {
   transition:
-    transform var(--mk-duration-press) var(--mk-ease-standard),
+    transform var(--mk-duration-press) var(--mk-ease-emphasized),
     background-color var(--mk-duration-hover) var(--mk-ease-standard),
-    box-shadow var(--mk-duration-focus) var(--mk-ease-standard);
+    border-color var(--mk-duration-hover) var(--mk-ease-standard),
+    box-shadow var(--mk-duration-hover) var(--mk-ease-standard);
 }
 
 .app-shell__skip:active,
@@ -110,11 +145,15 @@ $mk-field: 'input:not([type="hidden"]):not([type="file"]):not([type="checkbox"])
 }
 
 @media (prefers-reduced-motion: reduce) {
+  :where(#{$mk-lift}):hover:not(:disabled):not([aria-disabled='true']),
   :where(#{$mk-pressable}):active:not(:disabled):not([aria-disabled='true']),
   :where(#{$mk-pressable}).mk-interactive--pressed,
   :where(label:has(input[type='file']:active)),
-  :where(label:has(input[type='file'])).mk-interactive--pressed {
+  :where(label:has(input[type='file'])).mk-interactive--pressed,
+  .dropzone-preview.mk-interactive--pressed,
+  .dropzone-preview.mk-interactive--hot {
     transform: none;
+    box-shadow: none;
   }
 
   .mk-interactive--success,

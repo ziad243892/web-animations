@@ -2,13 +2,16 @@
 @use 'styles/fonts';
 @use 'styles/design-tokens';
 @use 'styles/buttons';
+@use 'styles/accordion';
 @use 'styles/motion';
 @use 'styles/micro-interactions';
+@use 'styles/playground';
 
 html {
   height: 100%;
   @include design-tokens.apply-material-theme();
   @include buttons.apply-material-button-tokens();
+  @include accordion.apply-material-accordion-tokens();
   color-scheme: light dark;
 }
 
@@ -30,6 +33,11 @@ body {
 app-root {
   display: block;
   height: 100%;
+}
+
+// !important keeps this utility above Material's display rules, which load later.
+.d-none {
+  display: none !important;
 }
 
 .app-shell__drawer .mat-drawer-inner-container {
